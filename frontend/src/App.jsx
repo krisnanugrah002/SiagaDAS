@@ -11,7 +11,7 @@ import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
 import { PeringatanPengirimanPage } from './pages/PeringatanPengirimanPage';
 import { PetaJalurEvakuasiPage } from './pages/PetaJalurEvakuasiPage';
-import { PublicNagariPlaceholderPage } from './pages/PublicNagariPlaceholderPage';
+import { PublicNagariPage } from './pages/PublicNagariPage';
 
 const MODULE_DESCRIPTIONS = {
   'dashboard-risiko': 'Ringkasan status risiko 3 DAS, ketersediaan 42 titik pantau, antrean konfirmasi 90 detik, dan pengiriman multikanal (FE-09).',
@@ -42,7 +42,7 @@ export default function App() {
     <Routes>
       {/* Route Terbuka Tanpa Login */}
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/publik/:nagariSlug" element={<PublicNagariPlaceholderPage />} />
+      <Route path="/publik/:nagariSlug" element={<PublicNagariPage />} />
 
       {/* Route Terproteksi RBAC dengan Layout Shell Sidebar + Top Navbar */}
       <Route
