@@ -15,3 +15,13 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
