@@ -344,3 +344,28 @@ export function deleteEvacuationRouteRequest(routeId) {
     method: 'DELETE',
   });
 }
+
+export async function fetchPublicNagariRequest(nagariSlug) {
+  const response = await fetch(
+    `${API_BASE_URL}/public/nagari/${encodeURIComponent(nagariSlug)}`,
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    }
+  );
+  let payload = null;
+  const contentType = response.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    payload = await response.json();
+  }
+  if (!response.ok) {
+    const message =
+      payload?.error?.message ||
+      payload?.detail ||
+      `Informasi publik tidak ditemukan (status ${response.status}).`;
+    const err = new Error(message);
+    err.status = response.status;
+    throw err;
+  }
+  return payload;
+}
