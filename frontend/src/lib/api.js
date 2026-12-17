@@ -296,3 +296,51 @@ export function deleteVolunteerAssignmentRequest(assignmentId) {
     method: 'DELETE',
   });
 }
+
+export function fetchAssemblyPointsRequest(params = {}) {
+  return apiFetch(`/assembly-points${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createAssemblyPointRequest(payload) {
+  return apiFetch('/assembly-points', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateAssemblyPointRequest(assemblyPointId, payload) {
+  return apiFetch(`/assembly-points/${encodeURIComponent(assemblyPointId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteAssemblyPointRequest(assemblyPointId) {
+  return apiFetch(`/assembly-points/${encodeURIComponent(assemblyPointId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export function fetchEvacuationRoutesRequest(params = {}) {
+  return apiFetch(`/evacuation-routes${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createEvacuationRouteRequest(payload) {
+  return apiFetch('/evacuation-routes', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateEvacuationRouteRequest(routeId, payload) {
+  return apiFetch(`/evacuation-routes/${encodeURIComponent(routeId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteEvacuationRouteRequest(routeId) {
+  return apiFetch(`/evacuation-routes/${encodeURIComponent(routeId)}`, {
+    method: 'DELETE',
+  });
+}

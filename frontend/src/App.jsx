@@ -9,6 +9,7 @@ import { LoginPage } from './pages/LoginPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
 import { PeringatanPengirimanPage } from './pages/PeringatanPengirimanPage';
+import { PetaJalurEvakuasiPage } from './pages/PetaJalurEvakuasiPage';
 import { PublicNagariPlaceholderPage } from './pages/PublicNagariPlaceholderPage';
 
 const MODULE_DESCRIPTIONS = {
@@ -64,6 +65,8 @@ export default function App() {
                   <PeringatanPengirimanPage />
                 ) : item.id === 'inventaris-rentan' ? (
                   <InventarisRentanPage />
+                ) : item.id === 'peta-evakuasi' ? (
+                  <PetaJalurEvakuasiPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}
