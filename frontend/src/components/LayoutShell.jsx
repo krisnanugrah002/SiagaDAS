@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   ALL_NAV_ITEMS,
@@ -6,6 +7,7 @@ import {
   ROLE_SHORT_LABELS,
 } from '../config/navigation';
 import { useAuth } from '../context/AuthContext';
+import { fetchAlertsRequest } from '../lib/api';
 
 function formatWibTime(date) {
   return new Intl.DateTimeFormat('id-ID', {
@@ -21,6 +23,14 @@ export function LayoutShell() {
   const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(() => new Date());
+
+  const pendingAlertsQuery = useQuery({
+    queryKey: ['pending-alerts-badge'],
+    queryFn: () => fetchAlertsRequest({ confirmation_status: 'PENDING', limit: 50 }),
+    enabled: Boolean(user),
+    refetchInterval: 5000,
+  });
+  const pendingAlertCount = pendingAlertsQuery.data?.total ?? 0;
 
   const navGroups = useMemo(
     () => (user ? getVisibleNavGroups(user.role_code) : []),
@@ -111,6 +121,17 @@ export function LayoutShell() {
                       </span>
                       {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
                     </span>
+                    {!sidebarCollapsed &&
+                      item.id === 'antrean-validasi' &&
+                      pendingAlertCount > 0 && (
+                        <span
+                          role="status"
+                          aria-label={`${pendingAlertCount} antrean validasi menunggu`}
+                          className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-awas-foreground rounded-sm font-label text-label-sm tabular-nums shrink-0"
+                        >
+                          {pendingAlertCount}
+                        </span>
+                      )}
                   </NavLink>
                 ))}
               </div>

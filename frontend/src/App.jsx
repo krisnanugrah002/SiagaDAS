@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
+import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
 import { PublicNagariPlaceholderPage } from './pages/PublicNagariPlaceholderPage';
@@ -55,6 +56,8 @@ export default function App() {
               <ProtectedRoute allowedRoles={item.allowedRoles}>
                 {item.id === 'pemantauan-sensor' ? (
                   <PemantauanSensorPage />
+                ) : item.id === 'antrean-validasi' ? (
+                  <AntreanValidasiPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}

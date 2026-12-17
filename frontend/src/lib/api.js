@@ -74,3 +74,74 @@ export function fetchStationMaintenanceRequest(stationCode) {
     method: 'GET',
   });
 }
+
+function buildQueryString(params = {}) {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      search.set(key, String(value));
+    }
+  });
+  const qs = search.toString();
+  return qs ? `?${qs}` : '';
+}
+
+export function fetchAlertsRequest(params = {}) {
+  return apiFetch(`/alerts${buildQueryString(params)}`, {
+    method: 'GET',
+  });
+}
+
+export function fetchAlertDetailRequest(alertId) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}`, {
+    method: 'GET',
+  });
+}
+
+export function confirmAlertRequest(alertId, payload = {}) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/confirm`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function rejectAlertRequest(alertId, payload = {}) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/reject`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function cancelFalseAlarmRequest(alertId, reason) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/cancel-false-alarm`, {
+    method: 'POST',
+    body: JSON.stringify({ reason }),
+  });
+}
+
+export function fetchUpstreamReportsRequest(params = {}) {
+  return apiFetch(`/upstream-reports${buildQueryString(params)}`, {
+    method: 'GET',
+  });
+}
+
+export function createUpstreamReportRequest(payload) {
+  return apiFetch('/upstream-reports', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function verifyUpstreamReportRequest(reportId, reason = null) {
+  return apiFetch(`/upstream-reports/${encodeURIComponent(reportId)}/verify`, {
+    method: 'POST',
+    body: JSON.stringify(reason ? { reason } : {}),
+  });
+}
+
+export function rejectUpstreamReportRequest(reportId, reason = null) {
+  return apiFetch(`/upstream-reports/${encodeURIComponent(reportId)}/reject`, {
+    method: 'POST',
+    body: JSON.stringify(reason ? { reason } : {}),
+  });
+}
