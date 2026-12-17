@@ -17,6 +17,7 @@ from app.api.v1.assembly_points import router as assembly_points_router
 from app.api.v1.audit_logs import router as audit_logs_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.critical_assets import router as critical_assets_router
+from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.deliveries import router as deliveries_router
 from app.api.v1.drills import router as drills_router
 from app.api.v1.evacuation_routes import router as evacuation_routes_router
@@ -39,6 +40,7 @@ api_v1_router.include_router(auth_router)
 api_v1_router.include_router(critical_assets_router)
 api_v1_router.include_router(das_router)
 api_v1_router.include_router(das_sirens_router)
+api_v1_router.include_router(dashboard_router)
 api_v1_router.include_router(deliveries_router)
 api_v1_router.include_router(device_tokens_router)
 api_v1_router.include_router(drills_router)
