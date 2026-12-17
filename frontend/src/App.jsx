@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
 import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
+import { InventarisRentanPage } from './pages/InventarisRentanPage';
 import { LoginPage } from './pages/LoginPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
@@ -61,6 +62,8 @@ export default function App() {
                   <AntreanValidasiPage />
                 ) : item.id === 'peringatan-pengiriman' ? (
                   <PeringatanPengirimanPage />
+                ) : item.id === 'inventaris-rentan' ? (
+                  <InventarisRentanPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}

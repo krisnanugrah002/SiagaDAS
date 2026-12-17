@@ -15,9 +15,10 @@ export function clearStoredToken() {
 
 export async function apiFetch(path, options = {}) {
   const token = getStoredToken();
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers = {
-    'Content-Type': 'application/json',
     Accept: 'application/json',
+    ...(!isFormData ? { 'Content-Type': 'application/json' } : {}),
     ...(options.headers || {}),
   };
 
@@ -195,5 +196,103 @@ export function updateMessageTemplateRequest(templateId, payload) {
   return apiFetch(`/templates/${encodeURIComponent(templateId)}`, {
     method: 'PATCH',
     body: JSON.stringify(payload),
+  });
+}
+
+export function fetchResidentsRequest(params = {}) {
+  return apiFetch(`/residents${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createResidentRequest(payload) {
+  return apiFetch('/residents', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateResidentRequest(residentId, payload) {
+  return apiFetch(`/residents/${encodeURIComponent(residentId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteResidentRequest(residentId) {
+  return apiFetch(`/residents/${encodeURIComponent(residentId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export async function exportResidentsCsvRequest(params = {}) {
+  const token = getStoredToken();
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  const response = await fetch(`${API_BASE_URL}/residents/export.csv${buildQueryString(params)}`, {
+    method: 'GET',
+    headers,
+  });
+  if (!response.ok) {
+    throw new Error(`Gagal mengekspor CSV penduduk (status ${response.status}).`);
+  }
+  return response.blob();
+}
+
+export function importResidentsCsvRequest(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+  return apiFetch('/residents/import', {
+    method: 'POST',
+    body: formData,
+  });
+}
+
+export function fetchCriticalAssetsRequest(params = {}) {
+  return apiFetch(`/critical-assets${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createCriticalAssetRequest(payload) {
+  return apiFetch('/critical-assets', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateCriticalAssetRequest(assetId, payload) {
+  return apiFetch(`/critical-assets/${encodeURIComponent(assetId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteCriticalAssetRequest(assetId) {
+  return apiFetch(`/critical-assets/${encodeURIComponent(assetId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export function fetchEligibleVolunteersRequest(params = {}) {
+  return apiFetch(`/volunteer-assignments/volunteers${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function fetchVolunteerAssignmentsRequest(params = {}) {
+  return apiFetch(`/volunteer-assignments${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createVolunteerAssignmentRequest(payload) {
+  return apiFetch('/volunteer-assignments', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateVolunteerAssignmentRequest(assignmentId, payload) {
+  return apiFetch(`/volunteer-assignments/${encodeURIComponent(assignmentId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteVolunteerAssignmentRequest(assignmentId) {
+  return apiFetch(`/volunteer-assignments/${encodeURIComponent(assignmentId)}`, {
+    method: 'DELETE',
   });
 }
