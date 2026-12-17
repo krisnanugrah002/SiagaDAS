@@ -76,3 +76,22 @@ def evaluate_telemetry_level(
     if rainfall_mm >= threshold.waspada_rain_mm or water_level_cm >= threshold.waspada_water_cm:
         return "WASPADA"
     return "NORMAL"
+
+
+def determine_exceeded_metric(
+    rainfall_mm: Decimal,
+    water_level_cm: Decimal,
+    threshold: ThresholdVersion | None,
+) -> Literal["RAINFALL", "WATER_LEVEL", "BOTH"]:
+    """Menentukan metrik yang melewati ambang batas minimal WASPADA."""
+    if threshold is None:
+        return "BOTH"
+    rain_exceeded = rainfall_mm >= threshold.waspada_rain_mm
+    water_exceeded = water_level_cm >= threshold.waspada_water_cm
+    if rain_exceeded and water_exceeded:
+        return "BOTH"
+    if rain_exceeded:
+        return "RAINFALL"
+    if water_exceeded:
+        return "WATER_LEVEL"
+    return "BOTH"

@@ -94,3 +94,65 @@ class TelemetryCreateResponse(BaseModel):
     evaluated_level: Literal["NORMAL", "WASPADA", "SIAGA", "AWAS"]
     alert_id: int | None = None
     ingested_at: datetime
+
+
+class TelemetryBatchRecordIn(BaseModel):
+    """Satu rekaman buffered dalam payload POST /api/v1/telemetry/batch."""
+
+    recorded_at: datetime
+    rainfall_mm: Decimal = Field(..., ge=Decimal("0"))
+    water_level_cm: Decimal = Field(..., ge=Decimal("0"))
+    battery_pct: int | None = Field(default=None, ge=0, le=100)
+    buffered: bool = True
+    local_alarm_triggered: bool = False
+
+    @field_validator("recorded_at")
+    @classmethod
+    def ensure_timezone_aware(cls, value: datetime) -> datetime:
+        """Memastikan recorded_at berformat ISO-8601 lengkap dengan informasi timezone."""
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("recorded_at wajib menyertakan zona waktu (ISO-8601, misal +07:00 atau Z).")
+        return value
+
+
+class TelemetryBatchRequest(BaseModel):
+    """Payload sinkronisasi batch pasca-offline dari Web Simulator Sensor."""
+
+    station_code: str = Field(..., min_length=1, max_length=16)
+    records: list[TelemetryBatchRecordIn] = Field(..., min_length=1, max_length=1000)
+
+
+class TelemetryBatchResponse(BaseModel):
+    """Respons 200 OK dari POST /api/v1/telemetry/batch."""
+
+    sync_batch_id: int
+    station_code: str
+    sync_status: Literal["RECEIVED", "COMPLETED", "PARTIAL", "FAILED"]
+    total_records: int
+    inserted_count: int
+    duplicate_count: int
+    local_edge_alerts_created: list[int]
+    received_at: datetime
+
+
+class SyncBatchItemOut(BaseModel):
+    """Item riwayat sinkronisasi batch pada t_sync_batch."""
+
+    sync_batch_id: int
+    station_code: str
+    das_id: str
+    station_name: str
+    total_records: int
+    inserted_count: int
+    duplicate_count: int
+    sync_status: str
+    oldest_record_at: datetime | None = None
+    newest_record_at: datetime | None = None
+    received_at: datetime
+
+
+class SyncBatchListResponse(BaseModel):
+    """Respons daftar riwayat sinkronisasi offline."""
+
+    total: int
+    items: list[SyncBatchItemOut]
