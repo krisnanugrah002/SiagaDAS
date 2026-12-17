@@ -10,22 +10,27 @@ from app.api.v1 import api_v1_router
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.db.session import check_db_connection
+from app.services.alert_workflow import failsafe_worker_loop
 from app.services.station_health import station_health_worker_loop
 
 
 @asynccontextmanager
 async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
-    """Mengelola lifecycle background worker kesehatan titik pantau."""
+    """Mengelola lifecycle background worker kesehatan titik pantau dan auto fail-safe 90 detik."""
     health_task: asyncio.Task[None] | None = None
+    failsafe_task: asyncio.Task[None] | None = None
     if settings.HEALTH_CHECK_INTERVAL_SECONDS > 0:
         health_task = asyncio.create_task(station_health_worker_loop())
+    if settings.FAILSAFE_CHECK_INTERVAL_SECONDS > 0:
+        failsafe_task = asyncio.create_task(failsafe_worker_loop())
     try:
         yield
     finally:
-        if health_task is not None:
-            health_task.cancel()
-            with suppress(asyncio.CancelledError):
-                await health_task
+        for task in (health_task, failsafe_task):
+            if task is not None:
+                task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await task
 
 
 def create_application() -> FastAPI:

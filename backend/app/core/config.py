@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     HEALTH_CHECK_INTERVAL_SECONDS: int = 30
     CROSS_VALIDATION_WINDOW_MINUTES: int = 15
     CONFIRMATION_DEADLINE_SECONDS: int = 90
+    FAILSAFE_CHECK_INTERVAL_SECONDS: int = 5
+    FALSE_ALARM_CLARIFICATION_HOURS: int = 48
 
     CORS_ORIGINS: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",  # FE SiagaDAS
