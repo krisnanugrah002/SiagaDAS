@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antrean Validasi — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="../dashboard-risiko/DashboardRisiko.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="../pemantauan-sensor/PemantauanSensor.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="#antrean-validasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="label-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="#peringatan-pengiriman" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="body-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="body-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (matching sibling shell) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Antrean Validasi</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Dot, Refresh Icon, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- WORKSPACE UTAMA (Split 5 Kolom Kiri · 7 Kolom Kanan) -->
+        <section aria-label="Workspace Validasi Peringatan" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-base items-stretch">
+
+          <!-- KIRI (5 cols): Daftar Antrean & Laporan Hulu -->
+          <article class="lg:col-span-5 h-full bg-surface border border-border rounded-lg overflow-hidden flex flex-col">
+            <!-- Header & Flat Tabs -->
+            <div class="px-gutter-base pt-gutter-md border-b border-border">
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary mb-gutter-sm">Daftar Antrean &amp; Laporan Hulu</h2>
+              <div class="flex items-center gap-gutter-base" role="tablist">
+                <button type="button" role="tab" aria-selected="true" data-val-tab="antrean" class="val-tab-btn pb-gutter-sm border-b-2 border-primary font-label text-label-md text-primary">Antrean Peringatan (2)</button>
+                <button type="button" role="tab" aria-selected="false" data-val-tab="laporan" class="val-tab-btn pb-gutter-sm border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Laporan Hulu (4)</button>
+              </div>
+            </div>
+
+            <!-- Tab 1: Antrean Peringatan (2) -->
+            <div id="val-panel-antrean" class="p-gutter-base flex flex-col gap-gutter-sm flex-1">
+              <!-- Alert Card 1 (Selected: Alert #1021) -->
+              <div class="bg-canvas border border-border border-l-[3px] border-l-secondary rounded p-gutter-md flex flex-col gap-gutter-sm cursor-pointer">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span>
+                      
+                    </div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-primary">DAS 1 · Nagari 05</div>
+                  </div>
+                  <div class="px-gutter-sm py-1 bg-awas text-on-secondary rounded-sm font-mono text-mono-code tabular-nums shrink-0">00:58</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-surface border border-border rounded-sm font-label text-label-sm text-primary">Hujan</span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-surface border border-border rounded-sm font-label text-label-sm text-primary">Muka Air</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted ml-auto">3/4 sensor kritis</span>
+                </div>
+              </div>
+
+              <!-- Alert Card 2 (Alert #1020) -->
+              <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm hover:bg-canvas cursor-pointer">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span>
+                      
+                    </div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-primary">DAS 2 · Nagari 11</div>
+                  </div>
+                  <div class="px-gutter-sm py-1 bg-siaga text-on-siaga rounded-sm font-mono text-mono-code tabular-nums shrink-0">01:14</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">Hujan</span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">Muka Air</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted ml-auto">2/3 sensor siaga</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Laporan Hulu (4) (Hidden by default) -->
+            <div id="val-panel-laporan" class="p-gutter-base flex flex-col gap-gutter-sm flex-1" hidden>
+              <div class="border border-border rounded p-gutter-md flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm mb-1">DEBIT_NAIK</span>
+                  <div class="font-label text-label-md text-primary">Relawan Nagari 05 · 14:21 WIB</div>
+                  <div class="font-body text-body-sm text-muted">Arus keruh membawa material ranting di Jembatan Hulu.</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm shrink-0">VERIFIED</span>
+              </div>
+              <div class="border border-border rounded p-gutter-md flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm mb-1">HUJAN_LEBAT</span>
+                  <div class="font-label text-label-md text-primary">Relawan Nagari 11 · 14:12 WIB</div>
+                  <div class="font-body text-body-sm text-muted">Hujan deras merata di lereng hulu DAS 2 sejak 14:00 WIB.</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm shrink-0">VERIFIED</span>
+              </div>
+              <div class="border border-border rounded p-gutter-md flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 bg-terracotta text-on-terracotta rounded-sm font-label text-label-sm mb-1">MATERIAL_KAYU</span>
+                  <div class="font-label text-label-md text-primary">Relawan Nagari 03 · 13:55 WIB</div>
+                  <div class="font-body text-body-sm text-muted">Tumpukan ranting tersangkut di pilar jembatan tengah.</div>
+                </div>
+                <button type="button" class="px-gutter-sm py-1 bg-secondary text-on-secondary rounded-sm font-label text-label-sm shrink-0">Verifikasi</button>
+              </div>
+              <div class="border border-border rounded p-gutter-md flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm mb-1">DEBIT_NAIK</span>
+                  <div class="font-label text-label-md text-primary">Relawan Nagari 16 · 13:40 WIB</div>
+                  <div class="font-body text-body-sm text-muted">Permukaan air naik 20 cm dalam 30 menit terakhir.</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm shrink-0">VERIFIED</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KANAN (7 cols): Panel Tinjau Bukti & Keputusan (Alert #1021) -->
+          <article class="lg:col-span-7 h-full bg-surface border border-border rounded-lg flex flex-col justify-between">
+            <div class="p-gutter-base flex flex-col gap-gutter-md">
+
+              <!-- 1. Ringkasan Alert & Timer -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span>
+                    <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">DAS 1 · Nagari 05</h2>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted">3 dari 4 sensor melewati ambang kritis</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-end gap-0.5 shrink-0">
+                  <div class="h-9 px-gutter-md bg-awas text-on-secondary rounded-sm inline-flex items-center justify-center">
+                    <span data-design-text-token="mono-timer" class="font-mono text-mono-timer tabular-nums">00:58</span>
+                  </div>
+                  
+                </div>
+              </div>
+
+              <!-- 2. Tabel Validasi Silang Sensor (t_alert_station) -->
+              <div class="flex flex-col gap-gutter-xs">
+                
+                <div class="w-full border border-border rounded overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-canvas border-b border-border">
+                      <tr>
+                        <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Stasiun</th>
+                        <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Hujan</th>
+                        <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">TMA (cm / m)</th>
+                        <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Ambang Aktif</th>
+                        <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Metrik Terlampaui</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border-subtle bg-surface">
+                      <tr>
+                        <td class="px-gutter-sm py-1.5 font-mono text-mono-code text-primary">DAS1-T01</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">62,4 mm</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">285 cm (2,85 m)</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">260 cm · v3</td>
+                        <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm">Hujan, TMA</span></td>
+                      </tr>
+                      <tr>
+                        <td class="px-gutter-sm py-1.5 font-mono text-mono-code text-primary">DAS1-T02</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">58,1 mm</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">268 cm (2,68 m)</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">260 cm · v3</td>
+                        <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm">Hujan, TMA</span></td>
+                      </tr>
+                      <tr>
+                        <td class="px-gutter-sm py-1.5 font-mono text-mono-code text-primary">DAS1-T04</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">44,2 mm</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">195 cm (1,95 m)</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">190 cm · v3</td>
+                        <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm">TMA</span></td>
+                      </tr>
+                      <tr>
+                        <td class="px-gutter-sm py-1.5 font-mono text-mono-code text-primary">DAS1-T07</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">18,6 mm</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">92 cm (0,92 m)</td>
+                        <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">130 cm · v3</td>
+                        <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Normal</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 3. Laporan Hulu Terkait (t_upstream_report) -->
+              <div class="bg-canvas border border-border rounded p-gutter-md flex flex-col sm:flex-row items-start gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUtDCko5WdsMIvgO7LM3rq32j3Le7T5VdUGJLYq42bC1vi3tfGKUtaYibXI-b6TMRDO9ndETgGeyFQenhjccBLAmZqHIb5FxTGaIVxZzje10WygG1RzxQv95m7e5IhxAlccWLgWNgzBLaZbAeyV52aWT5FF5CH6JcYMjTGeKpWUxJJL1SNRX_qnS8rTzMpPgTSFrKrwUBQYpYhdkutknn3xvbb_N8VPkHmvnXhg4RJv1RcszhQEVsDoh6_dymP2cY" alt="Bukti foto debit air naik dari Relawan Nagari 05" class="w-full sm:w-40 h-28 object-cover rounded border border-border shrink-0">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">TERVERIFIKASI</span>
+                  </div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-primary">Laporan Hulu Relawan Nagari 05 (t_upstream_report)</div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Arus keruh membawa material ranting di Jembatan Hulu. Diunggah pukul 14:21 WIB dan diverifikasi operator pukul 14:22 WIB.</p>
+                </div>
+              </div>
+
+              <!-- 4. Checklist Titik Kumpul Aktif (t_assembly_point) -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary">Checklist Titik Kumpul Aktif</h3>
+                  
+                </div>
+                <div class="border border-border rounded divide-y divide-border-subtle bg-surface">
+                  <label class="px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm cursor-pointer">
+                    <span class="flex items-center gap-gutter-sm min-w-0">
+                      <input type="checkbox" checked class="h-4 w-4 rounded-sm border-border text-secondary focus:ring-secondary">
+                      <span class="font-body text-body-sm text-primary">Posko Utama Kantor Wali Nagari 05 (Kap. 450 jiwa)</span>
+                    </span>
+                    <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase shrink-0">JALUR AMAN</span>
+                  </label>
+                  <label class="px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm cursor-pointer">
+                    <span class="flex items-center gap-gutter-sm min-w-0">
+                      <input type="checkbox" checked class="h-4 w-4 rounded-sm border-border text-secondary focus:ring-secondary">
+                      <span class="font-body text-body-sm text-primary">SDN 02 Hulu Nagari 05 (Kap. 320 jiwa)</span>
+                    </span>
+                    <span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase shrink-0">JALUR TERPUTUS</span>
+                  </label>
+                  <label class="px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm cursor-pointer">
+                    <span class="flex items-center gap-gutter-sm min-w-0">
+                      <input type="checkbox" checked class="h-4 w-4 rounded-sm border-border text-secondary focus:ring-secondary">
+                      <span class="font-body text-body-sm text-primary">Masjid Raya Batang Arau (Kap. 280 jiwa)</span>
+                    </span>
+                    <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase shrink-0">JALUR AMAN</span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 5. Action Bar Bawah (Fixed di Panel Kanan) -->
+            <div class="px-gutter-base py-gutter-md bg-canvas border-t border-border flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Menyebarkan ke WhatsApp, Sirene Virtual, Web, dan SMS</span>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" class="h-9 px-gutter-md bg-surface text-primary border border-awas rounded-sm font-label text-label-md hover:bg-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Tolak Peringatan</span>
+                </button>
+                <button type="button" class="h-9 px-gutter-md bg-secondary text-on-secondary rounded-sm font-label text-label-md hover:opacity-90 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Konfirmasi &amp; Sebar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- BAGIAN BAWAH (Full Width) — Riwayat Keputusan Validasi Terbaru -->
+        <section aria-label="Riwayat Keputusan Validasi Terbaru" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Riwayat Keputusan Validasi Terbaru</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Peringatan aktif yang telah terkirim dapat ditandai sebagai alarm palsu untuk memicu klarifikasi WhatsApp ≤ 48 jam</p>
+            </div>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">ID Alert</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">DAS / Nagari</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Level</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status Keputusan</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Operator / Waktu</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Saluran Sebar</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle bg-surface">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">#1019</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">DAS 1 · Nagari 03</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span></td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">CONFIRMED</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted tabular-nums">R. Pratama · 13:15 WIB</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">WA, Sirene, Web</td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" class="px-gutter-sm py-1 bg-surface text-primary border border-awas rounded-sm font-label text-label-sm hover:bg-canvas">Tandai Alarm Palsu</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">#1018</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">DAS 3 · Nagari 16</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span></td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-terracotta text-on-terracotta rounded-sm font-label text-label-sm uppercase">FAILSAFE_SENT</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted tabular-nums">Otomatis 90 dtk · 11:42 WIB</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">WA, Sirene, Web, SMS</td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" class="px-gutter-sm py-1 bg-surface text-primary border border-awas rounded-sm font-label text-label-sm hover:bg-canvas">Tandai Alarm Palsu</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">#1017</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">DAS 2 · Nagari 12</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">WASPADA</span></td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">REJECTED</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted tabular-nums">R. Pratama · 10:05 WIB</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Tidak disebar</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm text-muted">Selesai</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">#1016</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">DAS 1 · Nagari 02</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span></td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">CANCELLED_FALSE_ALARM</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted tabular-nums">D. Putra · 08:30 WIB</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">Klarifikasi WA terkirim</td>
+                  <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm text-muted">Diklarifikasi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Flat Tabs (Antrean Peringatan vs Laporan Hulu)
+    document.querySelectorAll('.val-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-val-tab');
+        document.querySelectorAll('.val-tab-btn').forEach(function (b) {
+          var isSelected = b === btn;
+          b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          b.classList.toggle('border-primary', isSelected);
+          b.classList.toggle('text-primary', isSelected);
+          b.classList.toggle('font-label', isSelected);
+          b.classList.toggle('border-transparent', !isSelected);
+          b.classList.toggle('text-muted', !isSelected);
+        });
+        document.getElementById('val-panel-antrean').hidden = target !== 'antrean';
+        document.getElementById('val-panel-laporan').hidden = target !== 'laporan';
+      });
+    });
+  </script>
+
+
+</body></html>

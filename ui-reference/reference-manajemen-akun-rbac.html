@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Akun &amp; RBAC — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="#dashboard-risiko" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="#pemantauan-sensor" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="#antrean-validasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="#peringatan-pengiriman" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="body-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change" aria-current="page">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="label-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="body-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (64px height, solid #FFFFFF, 1px #D8DFE2 bottom border) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Manajemen Akun &amp; RBAC</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Pill, Refresh, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- 2 TAB DATAR NAVIGATION STRIP -->
+        <section aria-label="Navigasi Manajemen Akun dan RBAC" class="bg-surface border border-border rounded-lg px-gutter-base pt-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-lg" role="tablist" aria-label="Tab Manajemen Akun dan RBAC">
+            <button type="button" role="tab" aria-selected="true" data-rbac-tab="pengguna" class="rbac-tab-btn pb-gutter-md border-b-2 border-primary font-label text-label-md text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Daftar Pengguna</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-rbac-tab="matriks" class="rbac-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md">Peran &amp; Matriks Hak Akses (RBAC)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: DAFTAR PENGGUNA (Aktif — Full Width Toolbar & Tabel t_user) -->
+        <!-- ================================================================= -->
+        <section id="panel-pengguna" aria-label="Daftar Pengguna Sistem" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+
+          <!-- Toolbar: Pencarian, Filter Peran A1-A7, Filter Status, Ekspor CSV -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div class="flex flex-wrap items-center gap-gutter-sm flex-1 min-w-0">
+              <div class="relative flex-1 min-w-[240px] max-w-sm">
+                <span class="material-symbols-outlined text-[18px] text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="user-search" type="search" placeholder="Cari nama, username, atau email..." aria-label="Cari nama, username, atau email" class="h-9 w-full pl-9 pr-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary placeholder:text-muted focus:border-secondary focus:ring-0">
+              </div>
+
+              <select id="filter-role" aria-label="Filter peran A1 sampai A7" class="h-9 pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                <option value="ALL">Semua Peran (A1–A7)</option>
+                <option value="A1">A1 · Operator Pusdalops</option>
+                <option value="A2">A2 · Pengelola Sensor</option>
+                <option value="A3">A3 · Perangkat Nagari</option>
+                <option value="A4">A4 · Relawan / Koordinator</option>
+                <option value="A5">A5 · Pimpinan &amp; Mitra</option>
+                <option value="A6">A6 · Administrator Sistem</option>
+                <option value="A7">A7 · Auditor / Pengamat</option>
+              </select>
+
+              <select id="filter-status" aria-label="Filter status akun" class="h-9 pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                <option value="ALL">Semua Status</option>
+                <option value="AKTIF">AKTIF</option>
+                <option value="NONAKTIF">NONAKTIF</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span id="user-count-chip" data-design-text-token="label-sm" class="px-gutter-sm py-1.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums">7 Akun</span>
+              <button id="export-csv-btn" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm inline-flex items-center gap-1.5 hover:bg-secondary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm">Ekspor CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Action Feedback Banner -->
+          <div id="user-feedback" class="px-gutter-md py-2 bg-canvas border border-border rounded-sm font-body text-body-sm text-primary flex items-center justify-between gap-gutter-sm" hidden="">
+            <span id="user-feedback-text"></span>
+            <button id="user-feedback-close" type="button" class="font-label text-label-sm text-muted hover:text-primary">Tutup</button>
+          </div>
+
+          <!-- Tabel t_user -->
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Nama &amp; Username</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Peran (t_role)</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Cakupan Wilayah</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Instansi</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="user-tbody" class="divide-y divide-border-subtle bg-surface">
+                <!-- Row 1: A1 (Dropdown terbuka sebagai contoh) -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u1" data-name="Rahmad Hidayat" data-username="@r.hidayat" data-email="rahmad@bpbd.sumbarprov.go.id" data-role="A1" data-role-label="A1 · Operator Pusdalops" data-wilayah="DAS 1, DAS 2, DAS 3" data-instansi="BPBD Prov. Sumatera Barat" data-status="AKTIF" data-search="rahmad hidayat r.hidayat rahmad@bpbd.sumbarprov.go.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Rahmad Hidayat</div>
+                    <details open="" class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@r.hidayat</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">A1 · Operator Pusdalops</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">DAS 1, DAS 2, DAS 3</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">BPBD Prov. Sumatera Barat</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Ubah status Rahmad Hidayat" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-secondary transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-primary uppercase">AKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: A2 -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u2" data-name="Budi Santoso" data-username="@b.santoso" data-email="budi.sensor@bmkg.go.id" data-role="A2" data-role-label="A2 · Pengelola Sensor" data-wilayah="DAS 1 · Hulu Nagari 05" data-instansi="Stasiun Klimatologi BMKG" data-status="AKTIF" data-search="budi santoso b.santoso budi.sensor@bmkg.go.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Budi Santoso</div>
+                    <details class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@b.santoso</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="mt-1 px-2.5 py-1.5 bg-canvas border border-border rounded-sm flex flex-col gap-0.5">
+                        <div class="user-email-cell font-mono text-mono-code text-primary">budi.sensor@bmkg.go.id</div>
+                        <div class="font-mono text-mono-code text-muted tabular-nums">Login terakhir: 17 Des 2026, 13:48</div>
+                      </div>
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">A2 · Pengelola Sensor</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">DAS 1 · Hulu Nagari 05</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Stasiun Klimatologi BMKG</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Ubah status Budi Santoso" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-secondary transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-primary uppercase">AKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: A3 -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u3" data-name="Hendra Wijaya" data-username="@h.wijaya" data-email="wali.nagari05@agamkab.go.id" data-role="A3" data-role-label="A3 · Perangkat Nagari" data-wilayah="DAS 1 · Nagari 05" data-instansi="Kantor Wali Nagari 05" data-status="AKTIF" data-search="hendra wijaya h.wijaya wali.nagari05@agamkab.go.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Hendra Wijaya</div>
+                    <details class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@h.wijaya</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="mt-1 px-2.5 py-1.5 bg-canvas border border-border rounded-sm flex flex-col gap-0.5">
+                        <div class="user-email-cell font-mono text-mono-code text-primary">wali.nagari05@agamkab.go.id</div>
+                        <div class="font-mono text-mono-code text-muted tabular-nums">Login terakhir: 17 Des 2026, 11:05</div>
+                      </div>
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">A3 · Perangkat Nagari</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">DAS 1 · Nagari 05</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Kantor Wali Nagari 05</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Ubah status Hendra Wijaya" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-secondary transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-primary uppercase">AKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: A4 -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u4" data-name="Siti Aminah" data-username="@s.aminah" data-email="aminah.ksb@relawan.id" data-role="A4" data-role-label="A4 · Relawan / Koordinator" data-wilayah="DAS 2 · Nagari 11" data-instansi="KSB Nagari 11" data-status="AKTIF" data-search="siti aminah s.aminah aminah.ksb@relawan.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Siti Aminah</div>
+                    <details class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@s.aminah</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="mt-1 px-2.5 py-1.5 bg-canvas border border-border rounded-sm flex flex-col gap-0.5">
+                        <div class="user-email-cell font-mono text-mono-code text-primary">aminah.ksb@relawan.id</div>
+                        <div class="font-mono text-mono-code text-muted tabular-nums">Login terakhir: 16 Des 2026, 19:22</div>
+                      </div>
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">A4 · Relawan / Koordinator</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">DAS 2 · Nagari 11</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">KSB Nagari 11</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Ubah status Siti Aminah" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-secondary transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-primary uppercase">AKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: A5 -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u5" data-name="Drs. Fajar Maulana" data-username="@f.maulana" data-email="kalaksa@bpbd.sumbarprov.go.id" data-role="A5" data-role-label="A5 · Pimpinan &amp; Mitra" data-wilayah="Seluruh Wilayah DAS" data-instansi="Kalaksa BPBD Sumbar" data-status="AKTIF" data-search="drs. fajar maulana f.maulana kalaksa@bpbd.sumbarprov.go.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Drs. Fajar Maulana</div>
+                    <details class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@f.maulana</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="mt-1 px-2.5 py-1.5 bg-canvas border border-border rounded-sm flex flex-col gap-0.5">
+                        <div class="user-email-cell font-mono text-mono-code text-primary">kalaksa@bpbd.sumbarprov.go.id</div>
+                        <div class="font-mono text-mono-code text-muted tabular-nums">Login terakhir: 15 Des 2026, 08:40</div>
+                      </div>
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">A5 · Pimpinan &amp; Mitra</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">Seluruh Wilayah DAS</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Kalaksa BPBD Sumbar</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Ubah status Drs. Fajar Maulana" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-secondary transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-primary uppercase">AKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+
+                <!-- Row 6: A6 -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u6" data-name="Muhammad Yusuf" data-username="@m.yusuf" data-email="sysadmin@diskominfo.sumbarprov.go.id" data-role="A6" data-role-label="A6 · Administrator Sistem" data-wilayah="Global (Sistem)" data-instansi="Diskominfo Prov. Sumbar" data-status="AKTIF" data-search="muhammad yusuf m.yusuf sysadmin@diskominfo.sumbarprov.go.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Muhammad Yusuf</div>
+                    <details class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@m.yusuf</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="mt-1 px-2.5 py-1.5 bg-canvas border border-border rounded-sm flex flex-col gap-0.5">
+                        <div class="user-email-cell font-mono text-mono-code text-primary">sysadmin@diskominfo.sumbarprov.go.id</div>
+                        <div class="font-mono text-mono-code text-muted tabular-nums">Login terakhir: 17 Des 2026, 14:20</div>
+                      </div>
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-primary text-on-primary rounded-sm font-label text-label-sm">A6 · Administrator Sistem</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">Global (Sistem)</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Diskominfo Prov. Sumbar</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Ubah status Muhammad Yusuf" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-secondary transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-primary uppercase">AKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+
+                <!-- Row 7: A7 (NONAKTIF) -->
+                <tr class="user-row hover:bg-canvas transition-colors duration-state-change ease-state-change" data-user-id="u7" data-name="Rizki Pratama" data-username="@r.pratama" data-email="auditor@inspektorat.sumbarprov.go.id" data-role="A7" data-role-label="A7 · Auditor / Pengamat" data-wilayah="DAS 3 · Nagari 16" data-instansi="Inspektorat Daerah" data-status="NONAKTIF" data-search="rizki pratama r.pratama auditor@inspektorat.sumbarprov.go.id">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="user-name-cell font-label text-label-md text-primary">Rizki Pratama</div>
+                    <details class="mt-0.5">
+                      <summary class="cursor-pointer font-mono text-mono-code text-muted hover:text-primary inline-flex items-center gap-0.5 select-none list-none">
+                        <span class="user-username-cell">@r.pratama</span>
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="mt-1 px-2.5 py-1.5 bg-canvas border border-border rounded-sm flex flex-col gap-0.5">
+                        <div class="user-email-cell font-mono text-mono-code text-primary">auditor@inspektorat.sumbarprov.go.id</div>
+                        <div class="font-mono text-mono-code text-muted tabular-nums">Login terakhir: 02 Nov 2026, 16:04</div>
+                      </div>
+                    </details>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="user-role-cell inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary">A7 · Auditor / Pengamat</span>
+                  </td>
+                  <td class="user-wilayah-cell px-gutter-md py-gutter-sm font-body text-body-sm text-primary">DAS 3 · Nagari 16</td>
+                  <td class="user-instansi-cell px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Inspektorat Daerah</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Ubah status Rizki Pratama" class="status-slide-btn inline-flex items-center gap-2">
+                      <span class="slide-track relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-border transition-colors duration-state-change ease-state-change">
+                        <span class="slide-knob inline-block h-3.5 w-3.5 translate-x-0.5 rounded-full bg-surface transition-transform duration-state-change ease-state-change"></span>
+                      </span>
+                      <span class="slide-label font-label text-label-sm text-muted uppercase">NONAKTIF</span>
+                    </button>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <button type="button" class="user-detail-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change whitespace-nowrap">Lihat Detail</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Form Detail & Update Data Pengguna (muncul saat Lihat Detail diklik) -->
+          <form id="user-detail-form" class="bg-canvas border border-border rounded p-gutter-base flex flex-col gap-gutter-md" hidden="">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border">
+              <div>
+                <h3 id="detail-form-title" data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Detail &amp; Ubah Data Akun</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Perbarui informasi pengguna, peran, cakupan wilayah, atau reset kata sandi</p>
+              </div>
+              <button id="detail-form-close" type="button" class="h-8 px-gutter-sm border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change">Tutup</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
+              <div class="md:col-span-4">
+                <label for="edit-name" class="block font-label text-label-sm text-muted mb-1">Nama Lengkap</label>
+                <input id="edit-name" type="text" class="h-9 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+              </div>
+              <div class="md:col-span-4">
+                <label for="edit-username" class="block font-label text-label-sm text-muted mb-1">Username</label>
+                <input id="edit-username" type="text" class="h-9 w-full px-gutter-sm rounded-sm border border-border bg-surface font-mono text-mono-code text-primary focus:border-secondary focus:ring-0">
+              </div>
+              <div class="md:col-span-4">
+                <label for="edit-email" class="block font-label text-label-sm text-muted mb-1">Email</label>
+                <input id="edit-email" type="email" class="h-9 w-full px-gutter-sm rounded-sm border border-border bg-surface font-mono text-mono-code text-primary focus:border-secondary focus:ring-0">
+              </div>
+
+              <div class="md:col-span-4">
+                <label for="edit-role" class="block font-label text-label-sm text-muted mb-1">Peran (t_role)</label>
+                <select id="edit-role" class="h-9 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                  <option value="A1|A1 · Operator Pusdalops">A1 · Operator Pusdalops</option>
+                  <option value="A2|A2 · Pengelola Sensor">A2 · Pengelola Sensor</option>
+                  <option value="A3|A3 · Perangkat Nagari">A3 · Perangkat Nagari</option>
+                  <option value="A4|A4 · Relawan / Koordinator">A4 · Relawan / Koordinator</option>
+                  <option value="A5|A5 · Pimpinan &amp; Mitra">A5 · Pimpinan &amp; Mitra</option>
+                  <option value="A6|A6 · Administrator Sistem">A6 · Administrator Sistem</option>
+                  <option value="A7|A7 · Auditor / Pengamat">A7 · Auditor / Pengamat</option>
+                </select>
+              </div>
+              <div class="md:col-span-4">
+                <label for="edit-wilayah" class="block font-label text-label-sm text-muted mb-1">Cakupan Wilayah (DAS / Nagari)</label>
+                <input id="edit-wilayah" type="text" class="h-9 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+              </div>
+              <div class="md:col-span-4">
+                <label for="edit-instansi" class="block font-label text-label-sm text-muted mb-1">Instansi</label>
+                <input id="edit-instansi" type="text" class="h-9 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border-subtle">
+              <button id="detail-form-cancel" type="button" class="h-9 px-gutter-md border border-border bg-surface rounded-sm font-label text-label-sm text-primary hover:bg-canvas transition-colors duration-state-change ease-state-change">Batal</button>
+              <button type="submit" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary transition-colors duration-state-change ease-state-change">Save</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: PERAN & MATRIKS HAK AKSES (RBAC) (t_role, Hidden by default) -->
+        <!-- ================================================================= -->
+        <section id="panel-matriks" aria-label="Peran dan Matriks Hak Akses RBAC" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden="">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Matriks Hak Akses Peran (t_role) terhadap Modul F1–F9</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Centang izin Read (R), Write (W), dan Approve (A) per peran operasional SiagaDAS</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="rbac-saved-msg" data-design-text-token="label-sm" class="px-gutter-sm py-1 bg-canvas border border-border rounded-sm font-label text-label-sm text-secondary" hidden="">Perubahan RBAC disimpan</span>
+              <button id="save-rbac-btn" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Simpan Matriks RBAC</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary min-w-[210px]">Modul Sistem (F1–F9)</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary text-center">Operator Pusdalops</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary text-center">Pengelola Sensor</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary text-center">Perangkat Nagari</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary text-center">Relawan / Koord.</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary text-center">Pimpinan &amp; Mitra</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase text-primary text-center">Admin Sistem</th>
+                </tr>
+              </thead>
+              <tbody id="rbac-tbody" class="divide-y divide-border-subtle bg-surface">
+                <!-- Populated cleanly via JS or static rows -->
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F1 · Dashboard Risiko</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F2 · Pemantauan Sensor</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F3 · Antrean Validasi</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F4 · Peringatan &amp; CAP</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F5 · Templat Pesan</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F6 · Inventaris &amp; Rentan</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F7 · Peta &amp; Jalur Evakuasi</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F8 · Latihan &amp; Laporan</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td data-design-text-token="label-md" class="px-gutter-sm py-2 font-label text-label-md text-primary">F9 · Akun, Master &amp; Audit</td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                  <td class="px-gutter-sm py-2 text-center"><div class="inline-flex items-center gap-2 font-mono text-mono-code text-muted"><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">R</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">W</label><label class="inline-flex items-center gap-1"><input type="checkbox" checked="" class="rounded-sm border-border text-secondary focus:ring-0">A</label></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. 2 Flat Tabs
+      var tabBtns = document.querySelectorAll('.rbac-tab-btn');
+      var panels = {
+        pengguna: document.getElementById('panel-pengguna'),
+        matriks: document.getElementById('panel-matriks')
+      };
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-rbac-tab');
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('font-label', active);
+            b.classList.toggle('text-label-md', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('border-transparent', !active);
+            b.classList.toggle('font-body', !active);
+            b.classList.toggle('text-body-md', !active);
+            b.classList.toggle('text-muted', !active);
+          });
+          Object.keys(panels).forEach(function (k) {
+            if (panels[k]) panels[k].hidden = (k !== target);
+          });
+        });
+      });
+
+      // 2. Search & Filter Users
+      var searchInput = document.getElementById('user-search');
+      var roleFilter = document.getElementById('filter-role');
+      var statusFilter = document.getElementById('filter-status');
+      var userRows = document.querySelectorAll('.user-row');
+      var countChip = document.getElementById('user-count-chip');
+
+      function applyUserFilters() {
+        var q = (searchInput.value || '').toLowerCase().trim();
+        var r = roleFilter.value;
+        var s = statusFilter.value;
+        var visibleCount = 0;
+
+        userRows.forEach(function (row) {
+          var hay = (row.getAttribute('data-search') || '').toLowerCase();
+          var rowRole = row.getAttribute('data-role');
+          var rowStatus = row.getAttribute('data-status');
+
+          var matchQ = !q || hay.indexOf(q) !== -1;
+          var matchR = r === 'ALL' || rowRole === r;
+          var matchS = s === 'ALL' || rowStatus === s;
+          var show = matchQ && matchR && matchS;
+
+          row.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (countChip) countChip.textContent = visibleCount + ' Akun';
+      }
+
+      [searchInput, roleFilter, statusFilter].forEach(function (el) {
+        if (el) {
+          el.addEventListener('input', applyUserFilters);
+          el.addEventListener('change', applyUserFilters);
+        }
+      });
+
+      // 3. Feedback Banner for Export CSV & Row Actions
+      var feedbackBox = document.getElementById('user-feedback');
+      var feedbackText = document.getElementById('user-feedback-text');
+      var feedbackClose = document.getElementById('user-feedback-close');
+
+      function showFeedback(msg) {
+        if (feedbackBox && feedbackText) {
+          feedbackText.textContent = msg;
+          feedbackBox.hidden = false;
+        }
+      }
+
+      if (feedbackClose && feedbackBox) {
+        feedbackClose.addEventListener('click', function () {
+          feedbackBox.hidden = true;
+        });
+      }
+
+      var exportBtn = document.getElementById('export-csv-btn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          var visible = Array.prototype.filter.call(userRows, function (r) { return !r.hidden; }).length;
+          showFeedback('Data t_user (' + visible + ' akun) siap diekspor dari toolbar kanvas.');
+        });
+      }
+
+      // 4. Slide Toggle Switch (Status AKTIF / NONAKTIF)
+      document.querySelectorAll('.status-slide-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.user-row');
+          var track = btn.querySelector('.slide-track');
+          var knob = btn.querySelector('.slide-knob');
+          var label = btn.querySelector('.slide-label');
+          if (!row || !track || !knob || !label) return;
+
+          var isAktif = row.getAttribute('data-status') === 'AKTIF';
+          var nextStatus = isAktif ? 'NONAKTIF' : 'AKTIF';
+          row.setAttribute('data-status', nextStatus);
+          btn.setAttribute('aria-checked', String(!isAktif));
+
+          track.classList.toggle('bg-secondary', !isAktif);
+          track.classList.toggle('bg-border', isAktif);
+          knob.classList.toggle('translate-x-4', !isAktif);
+          knob.classList.toggle('translate-x-0.5', isAktif);
+          label.textContent = nextStatus;
+          label.classList.toggle('text-primary', !isAktif);
+          label.classList.toggle('text-muted', isAktif);
+
+          var name = row.getAttribute('data-name') || 'Pengguna';
+          showFeedback('Status akun ' + name + ' diubah menjadi ' + nextStatus + '.');
+          applyUserFilters();
+        });
+      });
+
+      // 5. Lihat Detail -> Buka Form Update Data + Save
+      var detailForm = document.getElementById('user-detail-form');
+      var detailFormTitle = document.getElementById('detail-form-title');
+      var detailCloseBtn = document.getElementById('detail-form-close');
+      var detailCancelBtn = document.getElementById('detail-form-cancel');
+      var editName = document.getElementById('edit-name');
+      var editUsername = document.getElementById('edit-username');
+      var editEmail = document.getElementById('edit-email');
+      var editRole = document.getElementById('edit-role');
+      var editWilayah = document.getElementById('edit-wilayah');
+      var editInstansi = document.getElementById('edit-instansi');
+      var activeRow = null;
+
+      function closeDetailForm() {
+        if (detailForm) detailForm.hidden = true;
+        document.querySelectorAll('.user-row').forEach(function (r) {
+          r.classList.remove('bg-canvas');
+        });
+        activeRow = null;
+      }
+
+      document.querySelectorAll('.user-detail-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.user-row');
+          if (!row || !detailForm) return;
+          activeRow = row;
+
+          document.querySelectorAll('.user-row').forEach(function (r) {
+            r.classList.remove('bg-canvas');
+          });
+          row.classList.add('bg-canvas');
+
+          var name = row.getAttribute('data-name') || '';
+          var username = row.getAttribute('data-username') || '';
+          var email = row.getAttribute('data-email') || '';
+          var role = row.getAttribute('data-role') || 'A1';
+          var roleLabel = row.getAttribute('data-role-label') || 'A1 · Operator Pusdalops';
+          var wilayah = row.getAttribute('data-wilayah') || '';
+          var instansi = row.getAttribute('data-instansi') || '';
+
+          if (detailFormTitle) detailFormTitle.textContent = 'Detail & Ubah Data Akun — ' + name;
+          if (editName) editName.value = name;
+          if (editUsername) editUsername.value = username;
+          if (editEmail) editEmail.value = email;
+          if (editRole) editRole.value = role + '|' + roleLabel;
+          if (editWilayah) editWilayah.value = wilayah;
+          if (editInstansi) editInstansi.value = instansi;
+
+          detailForm.hidden = false;
+        });
+      });
+
+      if (detailCloseBtn) detailCloseBtn.addEventListener('click', closeDetailForm);
+      if (detailCancelBtn) detailCancelBtn.addEventListener('click', closeDetailForm);
+
+      if (detailForm) {
+        detailForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!activeRow) return;
+
+          var newName = (editName.value || '').trim();
+          var newUsername = (editUsername.value || '').trim();
+          var newEmail = (editEmail.value || '').trim();
+          var roleParts = (editRole.value || 'A1|A1 · Operator Pusdalops').split('|');
+          var newRoleCode = roleParts[0];
+          var newRoleLabel = roleParts[1];
+          var newWilayah = (editWilayah.value || '').trim();
+          var newInstansi = (editInstansi.value || '').trim();
+
+          activeRow.setAttribute('data-name', newName);
+          activeRow.setAttribute('data-username', newUsername);
+          activeRow.setAttribute('data-email', newEmail);
+          activeRow.setAttribute('data-role', newRoleCode);
+          activeRow.setAttribute('data-role-label', newRoleLabel);
+          activeRow.setAttribute('data-wilayah', newWilayah);
+          activeRow.setAttribute('data-instansi', newInstansi);
+          activeRow.setAttribute('data-search', (newName + ' ' + newUsername + ' ' + newEmail).toLowerCase());
+
+          var nameEl = activeRow.querySelector('.user-name-cell');
+          var userEl = activeRow.querySelector('.user-username-cell');
+          var emailEl = activeRow.querySelector('.user-email-cell');
+          var roleEl = activeRow.querySelector('.user-role-cell');
+          var wilEl = activeRow.querySelector('.user-wilayah-cell');
+          var instEl = activeRow.querySelector('.user-instansi-cell');
+
+          if (nameEl) nameEl.textContent = newName;
+          if (userEl) userEl.textContent = newUsername;
+          if (emailEl) emailEl.textContent = newEmail;
+          if (roleEl) roleEl.textContent = newRoleLabel;
+          if (wilEl) wilEl.textContent = newWilayah;
+          if (instEl) instEl.textContent = newInstansi;
+
+          showFeedback('Perubahan data akun ' + newName + ' berhasil disimpan.');
+          closeDetailForm();
+          applyUserFilters();
+        });
+      }
+
+      // 6. Save RBAC Matrix feedback
+      var saveRbacBtn = document.getElementById('save-rbac-btn');
+      var rbacSavedMsg = document.getElementById('rbac-saved-msg');
+      if (saveRbacBtn && rbacSavedMsg) {
+        saveRbacBtn.addEventListener('click', function () {
+          rbacSavedMsg.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

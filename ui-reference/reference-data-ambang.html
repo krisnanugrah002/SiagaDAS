@@ -1,0 +1,1407 @@
+<!-- Data Master DAS — SiagaDAS -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Master DAS — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="#dashboard-risiko" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="#pemantauan-sensor" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="#antrean-validasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="#peringatan-pengiriman" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="body-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change" aria-current="page">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (64px height, solid #FFFFFF, 1px #D8DFE2 bottom border) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Data Master &amp; Ambang Batas</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Pill, Refresh, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- 5 TAB DATAR NAVIGATION STRIP -->
+        <section aria-label="Navigasi Data Master dan Ambang Batas" class="bg-surface border border-border rounded-lg px-gutter-base pt-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-lg" role="tablist" aria-label="Tab Data Master">
+            <button type="button" role="tab" aria-selected="false" class="pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md">Batas Ambang Berversi</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" class="pb-gutter-md border-b-2 border-primary font-label text-label-md text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Data Master DAS</span>
+            </button>
+            
+            
+            
+          </div>
+        </section>
+
+        <!-- DAS SELECTOR CONTAINER -->
+        <section aria-label="Pilih Wilayah DAS" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Pilih Wilayah Daerah Aliran Sungai (DAS)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Menampilkan titik pantau telemetri dan unit sirene peringatan dini sesuai DAS terpilih</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter wilayah DAS">
+            <button type="button" data-das-btn="ALL" data-das-label="Semua DAS" aria-pressed="false" class="das-select-btn h-9 px-gutter-md rounded-sm border border-border bg-surface text-primary hover:bg-canvas font-label text-label-sm transition-colors duration-state-change ease-state-change">Semua DAS</button>
+            <button type="button" data-das-btn="DAS1" data-das-label="DAS 1 · Batang Arau" aria-pressed="true" class="das-select-btn h-9 px-gutter-md rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">DAS 1 · Batang Arau</button>
+            <button type="button" data-das-btn="DAS2" data-das-label="DAS 2 · Batang Kuranji" aria-pressed="false" class="das-select-btn h-9 px-gutter-md rounded-sm border border-border bg-surface text-primary hover:bg-canvas font-label text-label-sm transition-colors duration-state-change ease-state-change">DAS 2 · Batang Kuranji</button>
+            <button type="button" data-das-btn="DAS3" data-das-label="DAS 3 · Batang Anai" aria-pressed="false" class="das-select-btn h-9 px-gutter-md rounded-sm border border-border bg-surface text-primary hover:bg-canvas font-label text-label-sm transition-colors duration-state-change ease-state-change">DAS 3 · Batang Anai</button>
+          </div>
+        </section>
+
+        <!-- SECTION 1: TITIK PANTAU TERFILTER -->
+        <section aria-label="Titik Pantau Wilayah DAS Terpilih" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Titik Pantau Telemetri</h2>
+                <span id="titik-das-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums">DAS 1 · Batang Arau · 4 Titik</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted mt-0.5">Daftar stasiun pengamatan curah hujan dan tinggi muka air beserta koordinat dan status operasional</p>
+            </div>
+            <button id="export-titik-csv" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm inline-flex items-center gap-1.5 hover:bg-secondary transition-colors duration-state-change ease-state-change shrink-0 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span>Ekspor CSV Titik Pantau</span>
+            </button>
+          </div>
+
+          <div id="titik-export-notice" hidden="" class="px-gutter-md py-2 bg-canvas border border-secondary rounded-sm flex items-center justify-between gap-gutter-sm">
+            <span id="titik-export-text" class="font-body text-body-sm text-primary"></span>
+            <span class="font-mono text-mono-code text-secondary">CSV READY</span>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kode Titik</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Lokasi / Nagari</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Koordinat (Lat, Lng)</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Zona</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Pilot Cluster</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status</th>
+                </tr>
+              </thead>
+              <tbody id="titik-tbody" class="divide-y divide-border-subtle bg-surface">
+                <!-- DAS 1 -->
+                <tr class="titik-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS1-T01</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Hulu Sungai Nagari 05 · Koto Baru</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9412, 100.4188</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HULU</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS1-T04</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Jembatan Koto Baru · Nagari 05</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9458, 100.4224</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">TENGAH</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS1-T07</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Dataran Tinggi · Nagari 02</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9384, 100.4310</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HULU</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS1-T09</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Muara Batang Arau · Nagari 04</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9521, 100.4290</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HILIR</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+
+                <!-- DAS 2 -->
+                <tr class="titik-row hover:bg-canvas" data-das="DAS2" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS2-T03</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Bendungan Nagari 11 · Pasar Ambacang</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9145, 100.4092</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HULU</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_B_EKSPANSI</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS2" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS2-T08</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Pasar Lama Kuranji · Nagari 11</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9203, 100.3988</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">TENGAH</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_B_EKSPANSI</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS2" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS2-T12</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Jembatan Belimbing · Nagari 09</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.9267, 100.3845</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HILIR</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_B_EKSPANSI</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">KALIBRASI</span></td>
+                </tr>
+
+                <!-- DAS 3 -->
+                <tr class="titik-row hover:bg-canvas" data-das="DAS3" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS3-T02</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Lembah Anai · Nagari 16</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.4892, 100.3411</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HULU</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_C_HULU</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">KALIBRASI</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS3" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS3-T06</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Sungai Jernih · Nagari 16</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.5120, 100.3289</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">TENGAH</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_C_HULU</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+                <tr class="titik-row hover:bg-canvas" data-das="DAS3" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">DAS3-T10</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Muara Anai · Nagari 18</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-muted tabular-nums">-0.5480, 100.3054</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HILIR</span></td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-primary">CLUSTER_C_HULU</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SIRENE TERFILTER -->
+        <section aria-label="Perangkat Sirene Wilayah DAS Terpilih" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Perangkat Sirene Peringatan Dini</h2>
+                <span id="sirene-das-badge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums">DAS 1 · Batang Arau · 3 Unit</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted mt-0.5">Relasi perangkat sirene dan pengeras suara terhadap nagari terdampak serta status konektivitas</p>
+            </div>
+            <button id="export-sirene-csv" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm inline-flex items-center gap-1.5 hover:bg-secondary transition-colors duration-state-change ease-state-change shrink-0 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span>Ekspor CSV Sirene</span>
+            </button>
+          </div>
+
+          <div id="sirene-export-notice" hidden="" class="px-gutter-md py-2 bg-canvas border border-secondary rounded-sm flex items-center justify-between gap-gutter-sm">
+            <span id="sirene-export-text" class="font-body text-body-sm text-primary"></span>
+            <span class="font-mono text-mono-code text-secondary">CSV READY</span>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kode Unit</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Nagari Terhubung</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Lokasi Pemasangan</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Tipe Perangkat</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status Online</th>
+                </tr>
+              </thead>
+              <tbody id="sirene-tbody" class="divide-y divide-border-subtle bg-surface">
+                <!-- DAS 1 -->
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-01</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 05 · Koto Baru</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">Menara Kantor Wali Nagari 05</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">SIRENE_FISIK</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td>
+                </tr>
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-02</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 05 · Pasar Lama</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">Posko KSB Simpang Tiga</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">PENGERAS_SUARA</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td>
+                </tr>
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS1">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-03</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 02 · Dataran Tinggi</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">Masjid Raya Dataran Tinggi</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">PENGERAS_SUARA</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td>
+                </tr>
+
+                <!-- DAS 2 -->
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS2" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-04</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 11 · Pasar Ambacang</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">Balai Adat Pasar Ambacang</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">SIRENE_FISIK</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td>
+                </tr>
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS2" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-05</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 09 · Belimbing</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">SDN 09 Kuranji</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">PENGERAS_SUARA</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td>
+                </tr>
+
+                <!-- DAS 3 -->
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS3" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-06</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 16 · Sungai Jernih</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">Pos Pantau Lembah Anai</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">SIRENE_FISIK</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">OFFLINE</span></td>
+                </tr>
+                <tr class="sirene-row hover:bg-canvas" data-das="DAS3" hidden="">
+                  <td class="px-gutter-md py-2.5 font-mono text-mono-code text-primary">SRN-07</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-md text-primary">Nagari 18 · Muara Anai</td>
+                  <td class="px-gutter-md py-2.5 font-body text-body-sm text-muted">Kantor Camat Batang Anai</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">PENGERAS_SUARA</span></td>
+                  <td class="px-gutter-md py-2.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var dasButtons = document.querySelectorAll('.das-select-btn');
+      var titikRows = document.querySelectorAll('.titik-row');
+      var sireneRows = document.querySelectorAll('.sirene-row');
+      var titikBadge = document.getElementById('titik-das-badge');
+      var sireneBadge = document.getElementById('sirene-das-badge');
+      var exportTitikBtn = document.getElementById('export-titik-csv');
+      var exportSireneBtn = document.getElementById('export-sirene-csv');
+      var titikNotice = document.getElementById('titik-export-notice');
+      var titikText = document.getElementById('titik-export-text');
+      var sireneNotice = document.getElementById('sirene-export-notice');
+      var sireneText = document.getElementById('sirene-export-text');
+
+      var activeDas = 'DAS1';
+      var activeDasLabel = 'DAS 1 · Batang Arau';
+
+      function filterByDas(dasCode, dasLabel) {
+        activeDas = dasCode;
+        activeDasLabel = dasLabel;
+
+        var tCount = 0;
+        titikRows.forEach(function (row) {
+          var show = dasCode === 'ALL' || row.getAttribute('data-das') === dasCode;
+          row.hidden = !show;
+          if (show) tCount += 1;
+        });
+
+        var sCount = 0;
+        sireneRows.forEach(function (row) {
+          var show = dasCode === 'ALL' || row.getAttribute('data-das') === dasCode;
+          row.hidden = !show;
+          if (show) sCount += 1;
+        });
+
+        if (titikBadge) titikBadge.textContent = dasLabel + ' · ' + tCount + ' Titik';
+        if (sireneBadge) sireneBadge.textContent = dasLabel + ' · ' + sCount + ' Unit';
+        if (titikNotice) titikNotice.hidden = true;
+        if (sireneNotice) sireneNotice.hidden = true;
+      }
+
+      dasButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dasCode = btn.getAttribute('data-das-btn') || 'ALL';
+          var dasLabel = btn.getAttribute('data-das-label') || 'Semua DAS';
+
+          dasButtons.forEach(function (b) {
+            var selected = b === btn;
+            b.setAttribute('aria-pressed', String(selected));
+            b.classList.toggle('border-primary', selected);
+            b.classList.toggle('bg-primary', selected);
+            b.classList.toggle('text-on-primary', selected);
+            b.classList.toggle('border-border', !selected);
+            b.classList.toggle('bg-surface', !selected);
+            b.classList.toggle('text-primary', !selected);
+            b.classList.toggle('hover:bg-canvas', !selected);
+          });
+
+          filterByDas(dasCode, dasLabel);
+        });
+      });
+
+      if (exportTitikBtn) {
+        exportTitikBtn.addEventListener('click', function () {
+          var visibleCount = 0;
+          titikRows.forEach(function (r) { if (!r.hidden) visibleCount += 1; });
+          var slug = activeDas.toLowerCase();
+          if (titikText) {
+            titikText.textContent = 'Ekspor CSV Titik Pantau (' + activeDasLabel + '): titik_pantau_' + slug + '.csv (' + visibleCount + ' baris)';
+          }
+          if (titikNotice) titikNotice.hidden = false;
+        });
+      }
+
+      if (exportSireneBtn) {
+        exportSireneBtn.addEventListener('click', function () {
+          var visibleCount = 0;
+          sireneRows.forEach(function (r) { if (!r.hidden) visibleCount += 1; });
+          var slug = activeDas.toLowerCase();
+          if (sireneText) {
+            sireneText.textContent = 'Ekspor CSV Sirene (' + activeDasLabel + '): sirene_' + slug + '.csv (' + visibleCount + ' baris)';
+          }
+          if (sireneNotice) sireneNotice.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
+
+<!-- Data Master & Ambang Batas — SiagaDAS -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Master &amp; Ambang Batas — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="#dashboard-risiko" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="#pemantauan-sensor" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="#antrean-validasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="#peringatan-pengiriman" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="body-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change" aria-current="page">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (64px height, solid #FFFFFF, 1px #D8DFE2 bottom border) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Data Master &amp; Ambang Batas</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Pill, Refresh, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- 5 TAB DATAR NAVIGATION STRIP -->
+        <section aria-label="Navigasi Data Master dan Ambang Batas" class="bg-surface border border-border rounded-lg px-gutter-base pt-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-lg" role="tablist" aria-label="Tab Data Master">
+            <button type="button" role="tab" aria-selected="true" data-master-tab="ambang" class="master-tab-btn pb-gutter-md border-b-2 border-primary font-label text-label-md text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Batas Ambang Berversi</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-master-tab="das" class="master-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md">DAS &amp; Nagari</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-master-tab="titik" class="master-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md">Titik Pantau (42)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-master-tab="sirene" class="master-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md">Sirene (18)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-master-tab="token" class="master-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md">Token Perangkat</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: BATAS AMBANG BERVERSI (Aktif — Split 5 Kiri · 7 Kanan)     -->
+        <!-- ================================================================= -->
+        <section id="panel-ambang" aria-label="Batas Ambang Berversi" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-base items-stretch">
+
+          <!-- KIRI (5 Kolom): Daftar 42 Stasiun -->
+          <article class="lg:col-span-5 bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Daftar Stasiun Pantau (42)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Pilih stasiun untuk mengelola versi ambang</p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-1 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums shrink-0">42 Titik</span>
+            </div>
+
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="station-search" type="search" placeholder="Cari kode stasiun (DAS1-T01, dll)..." aria-label="Cari kode stasiun" class="h-9 w-full pl-9 pr-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary placeholder:text-muted focus:border-secondary focus:ring-0">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter wilayah DAS">
+              <button type="button" data-das-filter="ALL" aria-pressed="true" class="das-filter-btn px-2.5 py-1 rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">Semua</button>
+              <button type="button" data-das-filter="DAS1" aria-pressed="false" class="das-filter-btn px-2.5 py-1 rounded-sm border border-border bg-surface text-primary hover:bg-canvas font-label text-label-sm transition-colors duration-state-change ease-state-change">DAS 1</button>
+              <button type="button" data-das-filter="DAS2" aria-pressed="false" class="das-filter-btn px-2.5 py-1 rounded-sm border border-border bg-surface text-primary hover:bg-canvas font-label text-label-sm transition-colors duration-state-change ease-state-change">DAS 2</button>
+              <button type="button" data-das-filter="DAS3" aria-pressed="false" class="das-filter-btn px-2.5 py-1 rounded-sm border border-border bg-surface text-primary hover:bg-canvas font-label text-label-sm transition-colors duration-state-change ease-state-change">DAS 3</button>
+            </div>
+
+            <div id="station-list" class="flex flex-col gap-gutter-xs">
+              <button type="button" data-das="DAS1" data-station-id="DAS1-T01" data-station-name="DAS1-T01 · Hulu Sungai Nagari 05" class="station-item text-left border-2 border-primary bg-canvas rounded p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <div class="font-mono text-mono-code text-primary">DAS1-T01</div>
+                  <div class="font-body text-body-sm text-muted">Hulu Sungai Nagari 05 · HULU</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-mono text-mono-code shrink-0">v3</span>
+              </button>
+
+              <button type="button" data-das="DAS1" data-station-id="DAS1-T04" data-station-name="DAS1-T04 · Jembatan Koto Baru" class="station-item text-left border border-border bg-surface hover:bg-canvas rounded p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <div class="font-mono text-mono-code text-primary">DAS1-T04</div>
+                  <div class="font-body text-body-sm text-muted">Jembatan Koto Baru · TENGAH</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-mono text-mono-code shrink-0">v3</span>
+              </button>
+
+              <button type="button" data-das="DAS1" data-station-id="DAS1-T09" data-station-name="DAS1-T09 · Muara Batang Arau" class="station-item text-left border border-border bg-surface hover:bg-canvas rounded p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <div class="font-mono text-mono-code text-primary">DAS1-T09</div>
+                  <div class="font-body text-body-sm text-muted">Muara Batang Arau · HILIR</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-mono text-mono-code shrink-0">v3</span>
+              </button>
+
+              <button type="button" data-das="DAS2" data-station-id="DAS2-T03" data-station-name="DAS2-T03 · Bendungan Nagari 11" class="station-item text-left border border-border bg-surface hover:bg-canvas rounded p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <div class="font-mono text-mono-code text-primary">DAS2-T03</div>
+                  <div class="font-body text-body-sm text-muted">Bendungan Nagari 11 · HULU</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-mono text-mono-code shrink-0">v3</span>
+              </button>
+
+              <button type="button" data-das="DAS2" data-station-id="DAS2-T08" data-station-name="DAS2-T08 · Pasar Lama Kuranji" class="station-item text-left border border-border bg-surface hover:bg-canvas rounded p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <div class="font-mono text-mono-code text-primary">DAS2-T08</div>
+                  <div class="font-body text-body-sm text-muted">Pasar Lama Kuranji · TENGAH</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-mono text-mono-code shrink-0">v2</span>
+              </button>
+
+              <button type="button" data-das="DAS3" data-station-id="DAS3-T02" data-station-name="DAS3-T02 · Lembah Anai Nagari 16" class="station-item text-left border border-border bg-surface hover:bg-canvas rounded p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <div class="font-mono text-mono-code text-primary">DAS3-T02</div>
+                  <div class="font-body text-body-sm text-muted">Lembah Anai Nagari 16 · HULU</div>
+                </div>
+                <span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-mono text-mono-code shrink-0">v3</span>
+              </button>
+
+              <div class="pt-1 text-center font-body text-body-sm text-muted">Menampilkan 6 stasiun prioritas dari 42 titik terdaftar</div>
+            </div>
+          </article>
+
+          <!-- KANAN (7 Kolom): Form & Tabel Versi t_threshold_version -->
+          <article class="lg:col-span-7 bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div class="min-w-0">
+                <h2 id="selected-station-title" data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Ambang Batas — DAS1-T01 · Hulu Sungai Nagari 05</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Konfigurasi nilai ambang curah hujan dan tinggi muka air berversi</p>
+              </div>
+              <!-- Toggle Tampilan cm | m -->
+              <div class="inline-flex border border-border rounded-sm overflow-hidden shrink-0" role="group" aria-label="Satuan Tinggi Muka Air">
+                <button type="button" data-unit="cm" class="unit-toggle-btn h-8 px-gutter-sm bg-primary text-on-primary font-label text-label-sm">cm</button>
+                <button type="button" data-unit="m" class="unit-toggle-btn h-8 px-gutter-sm bg-surface text-primary font-label text-label-sm hover:bg-canvas">m</button>
+              </div>
+            </div>
+
+            <!-- Form Ambang Batas -->
+            <form id="threshold-form" class="bg-canvas border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+                <!-- WASPADA -->
+                <div class="bg-surface border border-border rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="inline-flex w-fit px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">WASPADA</span>
+                  <div>
+                    <label for="th-rain-waspada" class="block font-label text-label-sm text-muted mb-0.5">Curah Hujan (mm/jam)</label>
+                    <input id="th-rain-waspada" type="number" step="1" value="20" class="h-8 w-full px-2 rounded-sm border border-border bg-surface font-mono text-mono-code text-primary tabular-nums focus:border-secondary focus:ring-0">
+                  </div>
+                  <div>
+                    <label for="th-tma-waspada" class="block font-label text-label-sm text-muted mb-0.5">TMA (<span class="tma-unit-label">cm</span>)</label>
+                    <input id="th-tma-waspada" type="number" step="0.01" data-cm="150" value="150" class="tma-input h-8 w-full px-2 rounded-sm border border-border bg-surface font-mono text-mono-code text-primary tabular-nums focus:border-secondary focus:ring-0">
+                  </div>
+                </div>
+
+                <!-- SIAGA -->
+                <div class="bg-surface border border-border rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="inline-flex w-fit px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span>
+                  <div>
+                    <label for="th-rain-siaga" class="block font-label text-label-sm text-muted mb-0.5">Curah Hujan (mm/jam)</label>
+                    <input id="th-rain-siaga" type="number" step="1" value="35" class="h-8 w-full px-2 rounded-sm border border-border bg-surface font-mono text-mono-code text-primary tabular-nums focus:border-secondary focus:ring-0">
+                  </div>
+                  <div>
+                    <label for="th-tma-siaga" class="block font-label text-label-sm text-muted mb-0.5">TMA (<span class="tma-unit-label">cm</span>)</label>
+                    <input id="th-tma-siaga" type="number" step="0.01" data-cm="220" value="220" class="tma-input h-8 w-full px-2 rounded-sm border border-border bg-surface font-mono text-mono-code text-primary tabular-nums focus:border-secondary focus:ring-0">
+                  </div>
+                </div>
+
+                <!-- AWAS -->
+                <div class="bg-surface border border-border rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="inline-flex w-fit px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span>
+                  <div>
+                    <label for="th-rain-awas" class="block font-label text-label-sm text-muted mb-0.5">Curah Hujan (mm/jam)</label>
+                    <input id="th-rain-awas" type="number" step="1" value="50" class="h-8 w-full px-2 rounded-sm border border-border bg-surface font-mono text-mono-code text-primary tabular-nums focus:border-secondary focus:ring-0">
+                  </div>
+                  <div>
+                    <label for="th-tma-awas" class="block font-label text-label-sm text-muted mb-0.5">TMA (<span class="tma-unit-label">cm</span>)</label>
+                    <input id="th-tma-awas" type="number" step="0.01" data-cm="300" value="300" class="tma-input h-8 w-full px-2 rounded-sm border border-border bg-surface font-mono text-mono-code text-primary tabular-nums focus:border-secondary focus:ring-0">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Referensi Opsional DPU & BMKG + Alasan Perubahan -->
+              <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_1.4fr_auto] gap-gutter-sm items-end pt-1">
+                
+                
+                <div>
+                  <label for="th-reason" class="block font-label text-label-sm text-muted mb-1">Alasan Perubahan</label>
+                  <input id="th-reason" type="text" placeholder="Contoh: Kalibrasi musim hujan" class="h-8 w-full px-2 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                </div>
+                <div>
+                  <button type="submit" class="h-8 w-full px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary transition-colors duration-state-change ease-state-change whitespace-nowrap">Simpan Versi</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Riwayat Versi t_threshold_version -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div data-design-text-token="label-md" class="font-label text-label-md text-primary">Riwayat Versi Ambang (t_threshold_version)</div>
+              <div class="w-full border border-border rounded overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-canvas border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Versi</th>
+                      <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Status</th>
+                      <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">TMA (W/S/A)</th>
+                      <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Alasan Perubahan (change_reason)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="version-tbody" class="divide-y divide-border-subtle bg-surface">
+                    <tr class="hover:bg-canvas">
+                      <td class="px-gutter-sm py-2 font-mono text-mono-code text-primary">v3</td>
+                      <td class="px-gutter-sm py-2"><span class="inline-flex items-center px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">APPROVED / AKTIF</span></td>
+                      <td class="px-gutter-sm py-2 font-mono text-mono-code text-primary tabular-nums">150 / 220 / 300 cm</td>
+                      <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Penyesuaian debit puncak pasca normalisasi alur hulu</td>
+                    </tr>
+                    <tr class="hover:bg-canvas">
+                      <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted">v2</td>
+                      <td class="px-gutter-sm py-2"><span class="inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border text-muted rounded-sm font-label text-label-sm uppercase">SUPERSEDED</span></td>
+                      <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">140 / 200 / 280 cm</td>
+                      <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Kalibrasi sensor ultrasonik dan curah hujan BMKG</td>
+                    </tr>
+                    <tr class="hover:bg-canvas">
+                      <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted">v1</td>
+                      <td class="px-gutter-sm py-2"><span class="inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border text-muted rounded-sm font-label text-label-sm uppercase">SUPERSEDED</span></td>
+                      <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">120 / 180 / 250 cm</td>
+                      <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Ambang awal instalasi stasiun percontohan</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: DAS & NAGARI (3 DAS dan 18 Nagari, Hidden)                 -->
+        <!-- ================================================================= -->
+        <section id="panel-das" aria-label="Daftar DAS dan 18 Nagari" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden>
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Daftar Wilayah 3 DAS &amp; 18 Nagari</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Pemetaan nagari berdasarkan Daerah Aliran Sungai, slug, kabupaten/kota, dan pilot_cluster</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-1 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums">3 DAS · 18 Nagari</span>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">DAS</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Nama Nagari</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Slug</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kecamatan (district_name)</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Pilot Cluster</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle bg-surface">
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-label text-label-md text-primary">DAS 1 · Batang Arau</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 05 · Koto Baru</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted">nagari-05-koto-baru</td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">Lubuk Kilangan</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">CLUSTER_A_PILOT</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-label text-label-md text-primary">DAS 1 · Batang Arau</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 02 · Dataran Tinggi</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted">nagari-02-dataran-tinggi</td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">Pauh</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">CLUSTER_A_PILOT</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-label text-label-md text-primary">DAS 2 · Batang Kuranji</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 11 · Pasar Ambacang</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted">nagari-11-pasar-ambacang</td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">Kuranji</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">CLUSTER_B_EKSPANSI</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-label text-label-md text-primary">DAS 3 · Batang Anai</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 16 · Sungai Jernih</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted">nagari-16-sungai-jernih</td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">Batang Anai</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">CLUSTER_C_HULU</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: TITIK PANTAU (42) (Hidden)                                 -->
+        <!-- ================================================================= -->
+        <section id="panel-titik" aria-label="Daftar 42 Titik Pantau" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden>
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Master Titik Pantau Telemetri (42)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Koordinat geografis, zonasi aliran sungai (HULU / TENGAH / HILIR), pilot_cluster, dan status operasional</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-1 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums">42 Titik Aktif</span>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kode Titik</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Koordinat (Lat, Lng)</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Zona</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Pilot Cluster</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle bg-surface">
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS1-T01</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted tabular-nums">-0.9412, 100.4188</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HULU</span></td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS1-T04</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted tabular-nums">-0.9458, 100.4224</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">TENGAH</span></td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS1-T09</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted tabular-nums">-0.9521, 100.4290</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HILIR</span></td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">CLUSTER_A_PILOT</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS3-T02</td><td class="px-gutter-md py-2 font-mono text-mono-code text-muted tabular-nums">-0.4892, 100.3411</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">HULU</span></td><td class="px-gutter-md py-2 font-body text-body-sm text-primary">CLUSTER_C_HULU</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">KALIBRASI</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: SIRENE (18) (Hidden)                                       -->
+        <!-- ================================================================= -->
+        <section id="panel-sirene" aria-label="Daftar 18 Unit Sirene" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden>
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Master Perangkat Sirene Peringatan Dini (18)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Relasi unit sirene ke nagari, tipe perangkat (SIRENE_FISIK / PENGERAS_SUARA), dan status konektivitas</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-1 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary tabular-nums">18 Unit</span>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kode Unit</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Nagari Terhubung</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Tipe Perangkat</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status Online</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle bg-surface">
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">SRN-01</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 05 · Koto Baru</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">SIRENE_FISIK</span></td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">SRN-02</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 05 · Pasar Lama</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">PENGERAS_SUARA</span></td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">ONLINE</span></td></tr>
+                <tr class="hover:bg-canvas"><td class="px-gutter-md py-2 font-mono text-mono-code text-primary">SRN-06</td><td class="px-gutter-md py-2 font-body text-body-md text-primary">Nagari 16 · Sungai Jernih</td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">SIRENE_FISIK</span></td><td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">OFFLINE</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 5: TOKEN PERANGKAT (t_device_token, Hidden)                   -->
+        <!-- ================================================================= -->
+        <section id="panel-token" aria-label="Manajemen Token Perangkat" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Token Autentikasi Perangkat (t_device_token)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Hash token ingest telemetri per titik pantau dan kontrol pencabutan token</p>
+            </div>
+            <button id="issue-token-btn" type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary transition-colors duration-state-change ease-state-change whitespace-nowrap">Terbitkan Token Baru</button>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Titik Pantau</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Label Token</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Hash Token</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="token-tbody" class="divide-y divide-border-subtle bg-surface">
+                <tr class="hover:bg-canvas">
+                  <td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS1-T01</td>
+                  <td class="px-gutter-md py-2 font-body text-body-md text-primary">Gateway LoRa Hulu 05</td>
+                  <td class="px-gutter-md py-2 font-mono text-mono-code text-muted">sha256:9f4c...81e2</td>
+                  <td class="px-gutter-md py-2"><span class="token-status-badge inline-flex items-center px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                  <td class="px-gutter-md py-2"><button type="button" class="revoke-token-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-awas-ink hover:bg-canvas">Cabut Token</button></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS1-T04</td>
+                  <td class="px-gutter-md py-2 font-body text-body-md text-primary">Node Jembatan Koto Baru</td>
+                  <td class="px-gutter-md py-2 font-mono text-mono-code text-muted">sha256:3a1b...44d0</td>
+                  <td class="px-gutter-md py-2"><span class="token-status-badge inline-flex items-center px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>
+                  <td class="px-gutter-md py-2"><button type="button" class="revoke-token-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-awas-ink hover:bg-canvas">Cabut Token</button></td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS2-T03</td>
+                  <td class="px-gutter-md py-2 font-body text-body-md text-primary">Node Lama (Rotasi)</td>
+                  <td class="px-gutter-md py-2 font-mono text-mono-code text-muted">sha256:7d8e...10f9</td>
+                  <td class="px-gutter-md py-2"><span class="token-status-badge inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border text-muted rounded-sm font-label text-label-sm uppercase">DICABUT</span></td>
+                  <td class="px-gutter-md py-2 font-body text-body-sm text-muted">Nonaktif</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. 5 Flat Tabs
+      var tabBtns = document.querySelectorAll('.master-tab-btn');
+      var panels = {
+        ambang: document.getElementById('panel-ambang'),
+        das: document.getElementById('panel-das'),
+        titik: document.getElementById('panel-titik'),
+        sirene: document.getElementById('panel-sirene'),
+        token: document.getElementById('panel-token')
+      };
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-master-tab');
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('font-label', active);
+            b.classList.toggle('text-label-md', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('border-transparent', !active);
+            b.classList.toggle('font-body', !active);
+            b.classList.toggle('text-body-md', !active);
+            b.classList.toggle('text-muted', !active);
+          });
+          Object.keys(panels).forEach(function (k) {
+            if (panels[k]) panels[k].hidden = (k !== target);
+          });
+        });
+      });
+
+      // 2. Station Selection + Search + DAS Filter
+      var stationItems = document.querySelectorAll('.station-item');
+      var stationTitle = document.getElementById('selected-station-title');
+      var stationSearch = document.getElementById('station-search');
+      var dasFilterBtns = document.querySelectorAll('.das-filter-btn');
+      var activeDasFilter = 'ALL';
+
+      function applyStationFilters() {
+        var q = (stationSearch && stationSearch.value ? stationSearch.value : '').toLowerCase().trim();
+        stationItems.forEach(function (item) {
+          var txt = (item.textContent || '').toLowerCase();
+          var itemDas = item.getAttribute('data-das') || '';
+          var matchSearch = !q || txt.indexOf(q) !== -1;
+          var matchDas = activeDasFilter === 'ALL' || itemDas === activeDasFilter;
+          item.hidden = !(matchSearch && matchDas);
+        });
+      }
+
+      stationItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          stationItems.forEach(function (s) {
+            s.classList.remove('border-2', 'border-primary', 'bg-canvas');
+            s.classList.add('border', 'border-border', 'bg-surface');
+          });
+          item.classList.remove('border', 'border-border', 'bg-surface');
+          item.classList.add('border-2', 'border-primary', 'bg-canvas');
+          if (stationTitle) {
+            stationTitle.textContent = 'Ambang Batas — ' + (item.getAttribute('data-station-name') || '');
+          }
+        });
+      });
+
+      dasFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeDasFilter = btn.getAttribute('data-das-filter') || 'ALL';
+          dasFilterBtns.forEach(function (b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.classList.toggle('border-primary', isSelected);
+            b.classList.toggle('bg-primary', isSelected);
+            b.classList.toggle('text-on-primary', isSelected);
+            b.classList.toggle('border-border', !isSelected);
+            b.classList.toggle('bg-surface', !isSelected);
+            b.classList.toggle('text-primary', !isSelected);
+            b.classList.toggle('hover:bg-canvas', !isSelected);
+          });
+          applyStationFilters();
+        });
+      });
+
+      if (stationSearch) {
+        stationSearch.addEventListener('input', applyStationFilters);
+      }
+
+      // 3. Toggle cm | m
+      var unitBtns = document.querySelectorAll('.unit-toggle-btn');
+      var tmaInputs = document.querySelectorAll('.tma-input');
+      var unitLabels = document.querySelectorAll('.tma-unit-label');
+
+      unitBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var unit = btn.getAttribute('data-unit');
+          unitBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('text-primary', !active);
+          });
+          unitLabels.forEach(function (lbl) { lbl.textContent = unit; });
+          tmaInputs.forEach(function (inp) {
+            var cmVal = parseFloat(inp.getAttribute('data-cm') || inp.value || '0');
+            inp.value = unit === 'm' ? (cmVal / 100).toFixed(2) : Math.round(cmVal);
+          });
+        });
+      });
+
+      // 4. Save New Threshold Version
+      var thForm = document.getElementById('threshold-form');
+      var verTbody = document.getElementById('version-tbody');
+      var nextVer = 4;
+      if (thForm && verTbody) {
+        thForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var reason = (document.getElementById('th-reason').value || '').trim() || 'Pembaruan ambang operasional';
+          var w = document.getElementById('th-tma-waspada').value;
+          var s = document.getElementById('th-tma-siaga').value;
+          var a = document.getElementById('th-tma-awas').value;
+          var activeUnit = document.querySelector('.tma-unit-label').textContent || 'cm';
+
+          verTbody.querySelectorAll('span.bg-secondary').forEach(function (b) {
+            b.textContent = 'SUPERSEDED';
+            b.className = 'inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border text-muted rounded-sm font-label text-label-sm uppercase';
+          });
+
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-canvas';
+          tr.innerHTML =
+            '<td class="px-gutter-sm py-2 font-mono text-mono-code text-primary">v' + nextVer + '</td>' +
+            '<td class="px-gutter-sm py-2"><span class="inline-flex items-center px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">APPROVED / AKTIF</span></td>' +
+            '<td class="px-gutter-sm py-2 font-mono text-mono-code text-primary tabular-nums">' + w + ' / ' + s + ' / ' + a + ' ' + activeUnit + '</td>' +
+            '<td class="px-gutter-sm py-2 font-body text-body-sm text-primary">' + reason + '</td>';
+          verTbody.insertBefore(tr, verTbody.firstChild);
+          nextVer += 1;
+          document.getElementById('th-reason').value = '';
+        });
+      }
+
+      // 5. Device Token Issue & Revoke
+      var tokenTbody = document.getElementById('token-tbody');
+      var issueBtn = document.getElementById('issue-token-btn');
+      if (tokenTbody) {
+        tokenTbody.addEventListener('click', function (e) {
+          var btn = e.target.closest('.revoke-token-btn');
+          if (!btn) return;
+          var tr = btn.closest('tr');
+          var badge = tr ? tr.querySelector('.token-status-badge') : null;
+          if (badge) {
+            badge.textContent = 'DICABUT';
+            badge.className = 'token-status-badge inline-flex items-center px-1.5 py-0.5 bg-canvas border border-border text-muted rounded-sm font-label text-label-sm uppercase';
+          }
+          btn.parentElement.innerHTML = '<span class="font-body text-body-sm text-muted">Nonaktif</span>';
+        });
+      }
+      if (issueBtn && tokenTbody) {
+        issueBtn.addEventListener('click', function () {
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-canvas';
+          tr.innerHTML =
+            '<td class="px-gutter-md py-2 font-mono text-mono-code text-primary">DAS1-T09</td>' +
+            '<td class="px-gutter-md py-2 font-body text-body-md text-primary">Gateway Baru (Terbit)</td>' +
+            '<td class="px-gutter-md py-2 font-mono text-mono-code text-muted">sha256:6b2e...90a1</td>' +
+            '<td class="px-gutter-md py-2"><span class="token-status-badge inline-flex items-center px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">AKTIF</span></td>' +
+            '<td class="px-gutter-md py-2"><button type="button" class="revoke-token-btn px-2.5 py-1 border border-border bg-surface rounded-sm font-label text-label-sm text-awas-ink hover:bg-canvas">Cabut Token</button></td>';
+          tokenTbody.insertBefore(tr, tokenTbody.firstChild);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

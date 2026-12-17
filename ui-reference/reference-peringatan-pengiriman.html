@@ -1,0 +1,1735 @@
+<!-- Peringatan & Pengiriman — SiagaDAS -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peringatan &amp; Pengiriman — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="../dashboard-risiko/DashboardRisiko.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="../pemantauan-sensor/PemantauanSensor.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="../antrean-validasi/AntreanValidasi.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="#peringatan-pengiriman" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="body-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (matching sibling shell) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Peringatan &amp; Pengiriman</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Dot, Refresh Icon, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- TOP FLAT 3-TAB BAR -->
+        <div class="bg-surface border border-border rounded-lg px-gutter-base pt-gutter-md flex flex-wrap items-center gap-gutter-lg" role="tablist" aria-label="Bagian Peringatan dan Pengiriman">
+          <button type="button" role="tab" aria-selected="true" data-main-tab="log" class="main-tab-btn pb-gutter-md border-b-2 border-primary font-label text-label-md text-primary">Log Peringatan &amp; Distribusi</button>
+          <button type="button" role="tab" aria-selected="false" data-main-tab="templat" class="main-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Templat Pesan </button>
+          <button type="button" role="tab" aria-selected="false" data-main-tab="klarifikasi" class="main-tab-btn pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Klarifikasi Alarm Palsu (2)</button>
+        </div>
+
+        <!-- TAB 1: LOG PERINGATAN & DISTRIBUSI (Split 5 Cols Left · 7 Cols Right) -->
+        <section id="panel-log" aria-label="Log Peringatan dan Distribusi" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-base items-stretch">
+
+          <!-- KIRI (5 cols): Daftar Riwayat t_alert -->
+          <article class="lg:col-span-5 h-full bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-border">
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Riwayat Peringatan </h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted">4 insiden terbaru</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Alert #1021 (Selected) -->
+              <div class="bg-canvas border border-border border-l-[3px] border-l-secondary rounded p-gutter-md flex flex-col gap-gutter-xs cursor-pointer">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span>
+                    
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">CONFIRMED</span>
+                </div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-primary">DAS 1 · Nagari 05</div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">14:24 WIB</span>
+                </div>
+              </div>
+
+              <!-- Alert #1020 -->
+              <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-xs hover:bg-canvas cursor-pointer">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span>
+                    
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-terracotta text-on-terracotta rounded-sm font-label text-label-sm uppercase">FAILSAFE_SENT</span>
+                </div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-primary">DAS 3 · Nagari 16</div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">11:42 WIB</span>
+                </div>
+              </div>
+
+              <!-- Alert #1019 -->
+              <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-xs hover:bg-canvas cursor-pointer">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">WASPADA</span>
+                    
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-canvas border border-border rounded-sm font-label text-label-sm text-primary uppercase">AUTO_SENT</span>
+                </div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-primary">DAS 2 · Nagari 11</div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">10:18 WIB</span>
+                </div>
+              </div>
+
+              <!-- Alert #1018 -->
+              <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-xs hover:bg-canvas cursor-pointer">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span>
+                    
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">CANCELLED_FALSE_ALARM</span>
+                </div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-primary">DAS 1 · Nagari 02</div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">08:30 WIB</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- KANAN (7 cols): Detail Pengiriman (t_alert_delivery) untuk Alert #1021 -->
+          <article class="lg:col-span-7 h-full bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <!-- Header + Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Detail Pengiriman </h2>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">CONFIRMED</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">DAS 1 · Nagari 05 · Disebarkan 14:24 WIB</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+                <button type="button" class="h-8 px-gutter-sm bg-surface text-primary border border-primary rounded-sm font-label text-label-sm hover:bg-canvas">Kirim Ulang</button>
+                
+                
+              </div>
+            </div>
+
+            <!-- 1. Bar Progres Distribusi per Kanal -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary">Distribusi per Kanal</h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+                <!-- WhatsApp -->
+                <div class="border border-secondary rounded p-gutter-sm flex flex-col gap-1.5 bg-surface">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">WhatsApp</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">92% Terkirim · 5% Antre · 3% Gagal</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-canvas rounded-sm overflow-hidden flex">
+                    <div class="h-full bg-secondary" style="width: 92%"></div>
+                    <div class="h-full bg-waspada" style="width: 5%"></div>
+                    <div class="h-full bg-awas" style="width: 3%"></div>
+                  </div>
+                </div>
+
+                <!-- Sirene Virtual -->
+                <div class="border border-border rounded p-gutter-sm flex flex-col gap-1.5 bg-surface">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Sirene</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">83% ACKED · 17% Offline</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-canvas rounded-sm overflow-hidden flex">
+                    <div class="h-full bg-secondary" style="width: 83%"></div>
+                    <div class="h-full bg-awas" style="width: 17%"></div>
+                  </div>
+                </div>
+
+                <!-- Notifikasi Web -->
+                <div class="border border-border rounded p-gutter-sm flex flex-col gap-1.5 bg-surface">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Notifikasi Web</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">98% Terkirim · 2% Antre</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-canvas rounded-sm overflow-hidden flex">
+                    <div class="h-full bg-secondary" style="width: 98%"></div>
+                    <div class="h-full bg-waspada" style="width: 2%"></div>
+                  </div>
+                </div>
+
+                <!-- SMS Log Simulasi -->
+                <div class="border border-border rounded p-gutter-sm flex flex-col gap-1.5 bg-surface">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">SMS</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">88% Terkirim · 8% Antre · 4% Gagal</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-canvas rounded-sm overflow-hidden flex">
+                    <div class="h-full bg-secondary" style="width: 88%"></div>
+                    <div class="h-full bg-waspada" style="width: 8%"></div>
+                    <div class="h-full bg-awas" style="width: 4%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Ringkasan Warga NO_PHONE -->
+            <div class="bg-canvas border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase shrink-0">NO_PHONE</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-primary">14 Warga Tanpa Ponsel Diteruskan ke Relawan Pendamping</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Penugasan lapangan aktif untuk 3 relawan Nagari 05 (R. Hendra, S. Aminah, M. Yusuf).</p>
+                  </div>
+                </div>
+                
+              </div>
+
+              <div class="w-full border border-border rounded overflow-x-auto bg-surface">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-canvas border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Nama Warga</th>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Alamat</th>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Usia</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle bg-surface">
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">Datuk M. Sutan</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted">Jorong Koto Baru, RT 02 / RW 01, Nagari 05</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">72 tahun</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">Hj. Rosmawarti</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted">Jorong Pasar Lama, RT 01 / RW 03, Nagari 05</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">68 tahun</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">Budiarto</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted">Jorong Lembah Hulu, RT 04 / RW 02, Nagari 05</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">64 tahun</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">Nenek S. Mariah</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted">Jorong Sungai Jernih, RT 03 / RW 01, Nagari 05</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary tabular-nums">77 tahun</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. Tabel Status Penerima WhatsApp -->
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary">Status Penerima WhatsApp</h3>
+              <div class="w-full border border-border rounded overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-canvas border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Penerima</th>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Nomor Telepon</th>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Status</th>
+                      <th scope="col" class="px-gutter-sm py-1.5 font-label text-label-sm uppercase text-primary">Waktu</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle bg-surface">
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">R. Hendra (Relawan)</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">+62 812-xxxx-410</td>
+                      <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">DITERIMA</span></td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">14:24 WIB</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">S. Aminah (Warga Zona Hulu)</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">+62 813-xxxx-892</td>
+                      <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">TERKIRIM</span></td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">14:24 WIB</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-primary">M. Yusuf (Warga Zona Tengah)</td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">+62 852-xxxx-104</td>
+                      <td class="px-gutter-sm py-1.5"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">MENUNGGU</span></td>
+                      <td class="px-gutter-sm py-1.5 font-body text-body-sm text-muted tabular-nums">14:25 WIB</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 2: TEMPLAT PESAN (t_message_template) (Hidden by default) -->
+        <section id="panel-templat" aria-label="Templat Pesan" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Templat Pesan (t_message_template)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Pengelolaan templat WhatsApp, Sirene TTS, dan Notifikasi Web beserta status persetujuan Meta</p>
+            </div>
+            <button type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-md">+ Tambah Templat</button>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Level / Jenis</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kanal</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Kode Templat</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Ringkasan Isi Pesan</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status Meta</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle bg-surface">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">WhatsApp &amp; Sirene TTS</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">siagadas_awas_v3</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Peringatan dini banjir bandang AWAS di {{nagari}}. Segera evakuasi ke {{titik_kumpul}}.</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">APPROVED</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">WhatsApp &amp; Web</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">siagadas_siaga_v2</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Status SIAGA di {{das}}. Siapkan tas siaga dan pantau informasi BPBD.</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">APPROVED</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">WASPADA</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">Web &amp; Internal</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">siagadas_waspada_v1</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Curah hujan hulu meningkat di {{das}}. Tim relawan harap bersiaga.</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">APPROVED</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-terracotta text-on-terracotta rounded-sm font-label text-label-sm uppercase">FALSE_ALARM_CLARIFICATION</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">WhatsApp</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">siagadas_klarifikasi_v2</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Klarifikasi BPBD: Peringatan #{{alert_id}} dibatalkan. Kondisi {{nagari}} aman terkendali.</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">PENDING</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">OPT_IN</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-primary">WhatsApp</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">siagadas_optin_warga</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-muted">Selamat datang di layanan SiagaDAS BPBD Sumbar. Balas YA untuk konfirmasi.</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-canvas border border-border text-muted rounded-sm font-label text-label-sm uppercase">DRAFT</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: KLARIFIKASI ALARM PALSU (Hidden by default) -->
+        <section id="panel-klarifikasi" aria-label="Klarifikasi Alarm Palsu" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md" hidden>
+          <div>
+            <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Klarifikasi Alarm Palsu (is_false_alarm = true)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Daftar insiden yang ditandai sebagai alarm palsu beserta hitung mundur tenggat klarifikasi 48 jam</p>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">ID Alert</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">DAS / Nagari</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Tenggat 48 Jam</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary">Status Pengiriman Klarifikasi</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-primary text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle bg-surface">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">#1018</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-primary">DAS 1 · Nagari 02</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary tabular-nums">42:05:18</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">TERKIRIM (100%)</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" class="px-gutter-sm py-1 bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Lihat Log</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary">#1012</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-primary">DAS 2 · Nagari 09</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-code text-primary tabular-nums">11:32:40</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">ANTRIAN WA</span></td>
+                  <td class="px-gutter-md py-gutter-sm text-right">
+                    <button type="button" class="px-gutter-sm py-1 bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Kirim Klarifikasi</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Top 3-Tab Switcher
+    document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-main-tab');
+        document.querySelectorAll('.main-tab-btn').forEach(function (b) {
+          var active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('text-primary', active);
+          b.classList.toggle('font-label', active);
+          b.classList.toggle('border-transparent', !active);
+          b.classList.toggle('text-muted', !active);
+        });
+        document.getElementById('panel-log').hidden = target !== 'log';
+        document.getElementById('panel-templat').hidden = target !== 'templat';
+        document.getElementById('panel-klarifikasi').hidden = target !== 'klarifikasi';
+      });
+    });
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
+
+<!-- Templat Pesan — SiagaDAS -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templat Pesan — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="../dashboard-risiko/DashboardRisiko.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="../pemantauan-sensor/PemantauanSensor.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="../antrean-validasi/AntreanValidasi.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="../peringatan-pengiriman/PeringatanPengiriman.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="body-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (matching sibling shell) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Templat Pesan</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Dot, Refresh Icon, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- TOP FLAT 3-TAB BAR -->
+        <div class="bg-surface border border-border rounded-lg px-gutter-base pt-gutter-md flex flex-wrap items-center gap-gutter-lg" role="navigation" aria-label="Bagian Peringatan dan Pengiriman">
+          <a href="../peringatan-pengiriman/PeringatanPengiriman.html" class="pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Log Peringatan &amp; Distribusi</a>
+          <span aria-current="page" class="pb-gutter-md border-b-2 border-primary font-label text-label-md text-primary">Templat Pesan</span>
+          <a href="../peringatan-pengiriman/PeringatanPengiriman.html#klarifikasi" class="pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Klarifikasi Alarm Palsu (2)</a>
+        </div>
+
+        <!-- MAIN WORKSPACE: 8 COLS TABLE + 4 COLS PREVIEW -->
+        <section aria-label="Daftar dan Pratinjau Templat Pesan" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-base items-start">
+
+          <!-- KIRI (8 cols): Daftar Templat Pesan -->
+          <article class="lg:col-span-8 bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Daftar Templat Pesan</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Pengelolaan templat WhatsApp, Sirene TTS, dan Notifikasi Web beserta status persetujuan Meta</p>
+              </div>
+              <button type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-secondary transition-colors duration-state-change ease-state-change shrink-0">+ Tambah Templat</button>
+            </div>
+
+            <!-- Filter Kanal -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter Kanal">
+                <button type="button" data-filter="ALL" class="filter-btn h-8 px-gutter-sm bg-primary text-on-primary border border-primary rounded-sm font-label text-label-sm">Semua Kanal (5)</button>
+                <button type="button" data-filter="WhatsApp" class="filter-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-body text-body-sm hover:bg-canvas">WhatsApp</button>
+                <button type="button" data-filter="Sirene" class="filter-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-body text-body-sm hover:bg-canvas">Sirene TTS</button>
+                <button type="button" data-filter="Web" class="filter-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-body text-body-sm hover:bg-canvas">Notifikasi Web</button>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">3 Disetujui · 1 Menunggu · 1 Draf</span>
+            </div>
+
+            <!-- Tabel Templat -->
+            <div class="w-full border border-border rounded overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-canvas border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Level</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Kanal</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Ringkasan Isi Pesan</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="templat-tbody" class="divide-y divide-border-subtle bg-surface">
+                  <!-- Row 1: AWAS -->
+                  <tr class="templat-row bg-canvas cursor-pointer" data-row-id="awas" data-channels="WhatsApp,Sirene" data-code="siagadas_awas_v3" data-level="AWAS" data-status="APPROVED" data-kanal="WhatsApp &amp; Sirene TTS" data-body="PERINGATAN DINI AWAS — BPBD Sumbar: Terdeteksi kenaikan debit banjir bandang di DAS 1 · Nagari 05. Segera evakuasi ke titik kumpul SDN 02 Nagari 05.">
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm uppercase">AWAS</span></td>
+                    <td class="templat-kanal px-gutter-sm py-2 font-body text-body-sm text-primary">WhatsApp &amp; Sirene TTS</td>
+                    <td class="templat-summary px-gutter-sm py-2 font-body text-body-sm text-muted">Peringatan dini banjir bandang AWAS di {{nagari}}. Segera evakuasi ke {{titik_kumpul}}.</td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" data-edit-target="edit-awas" class="edit-btn px-gutter-sm py-1 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-sm">Edit</button>
+                    </td>
+                  </tr>
+                  <tr id="edit-awas" class="edit-dropdown-row bg-canvas" data-parent-id="awas">
+                    <td colspan="4" class="p-gutter-md">
+                      <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                          <span class="font-label text-label-sm uppercase text-primary">Edit Templat Pesan · AWAS</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="kanal-awas" class="font-label text-label-sm text-muted">Kanal</label>
+                          <select id="kanal-awas" class="edit-kanal-select h-8 w-full rounded-sm border border-border bg-canvas px-gutter-sm font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="WhatsApp &amp; Sirene TTS" selected>WhatsApp &amp; Sirene TTS</option>
+                            <option value="WhatsApp &amp; Web">WhatsApp &amp; Web</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Sirene TTS">Sirene TTS</option>
+                            <option value="Web &amp; Internal">Web &amp; Internal</option>
+                          </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="textarea-awas" class="font-label text-label-sm text-muted">Isi Templat Pesan</label>
+                          <textarea id="textarea-awas" rows="2" class="edit-textarea w-full rounded-sm border border-border bg-canvas px-gutter-sm py-1.5 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">Peringatan dini banjir bandang AWAS di {{nagari}}. Segera evakuasi ke {{titik_kumpul}}.</textarea>
+                        </div>
+                        <div class="flex items-center justify-end gap-gutter-xs pt-1">
+                          <button type="button" data-cancel-target="edit-awas" class="cancel-edit-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                          <button type="button" data-save-target="edit-awas" class="save-edit-btn h-8 px-gutter-md bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Simpan</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: SIAGA -->
+                  <tr class="templat-row hover:bg-canvas cursor-pointer" data-row-id="siaga" data-channels="WhatsApp,Web" data-code="siagadas_siaga_v2" data-level="SIAGA" data-status="APPROVED" data-kanal="WhatsApp &amp; Web" data-body="STATUS SIAGA — BPBD Sumbar: Tinggi muka air di DAS 3 · Nagari 16 meningkat. Siapkan tas siaga bencana dan pantau arahan relawan setempat.">
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">SIAGA</span></td>
+                    <td class="templat-kanal px-gutter-sm py-2 font-body text-body-sm text-primary">WhatsApp &amp; Web</td>
+                    <td class="templat-summary px-gutter-sm py-2 font-body text-body-sm text-muted">Status SIAGA di {{das}}. Siapkan tas siaga dan pantau informasi BPBD.</td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" data-edit-target="edit-siaga" class="edit-btn px-gutter-sm py-1 bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Edit</button>
+                    </td>
+                  </tr>
+                  <tr id="edit-siaga" class="edit-dropdown-row bg-canvas" data-parent-id="siaga" hidden>
+                    <td colspan="4" class="p-gutter-md">
+                      <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                          <span class="font-label text-label-sm uppercase text-primary">Edit Templat Pesan · SIAGA</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="kanal-siaga" class="font-label text-label-sm text-muted">Kanal</label>
+                          <select id="kanal-siaga" class="edit-kanal-select h-8 w-full rounded-sm border border-border bg-canvas px-gutter-sm font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="WhatsApp &amp; Sirene TTS">WhatsApp &amp; Sirene TTS</option>
+                            <option value="WhatsApp &amp; Web" selected>WhatsApp &amp; Web</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Sirene TTS">Sirene TTS</option>
+                            <option value="Web &amp; Internal">Web &amp; Internal</option>
+                          </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="textarea-siaga" class="font-label text-label-sm text-muted">Isi Templat Pesan</label>
+                          <textarea id="textarea-siaga" rows="2" class="edit-textarea w-full rounded-sm border border-border bg-canvas px-gutter-sm py-1.5 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">Status SIAGA di {{das}}. Siapkan tas siaga dan pantau informasi BPBD.</textarea>
+                        </div>
+                        <div class="flex items-center justify-end gap-gutter-xs pt-1">
+                          <button type="button" data-cancel-target="edit-siaga" class="cancel-edit-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                          <button type="button" data-save-target="edit-siaga" class="save-edit-btn h-8 px-gutter-md bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Simpan</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: WASPADA -->
+                  <tr class="templat-row hover:bg-canvas cursor-pointer" data-row-id="waspada" data-channels="Web" data-code="siagadas_waspada_v1" data-level="WASPADA" data-status="APPROVED" data-kanal="Web &amp; Internal" data-body="INFO WASPADA — Curah hujan hulu meningkat di DAS 2 · Nagari 11. Tim relawan nagari dan operator Pusdalops harap bersiaga memantau sensor.">
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">WASPADA</span></td>
+                    <td class="templat-kanal px-gutter-sm py-2 font-body text-body-sm text-primary">Web &amp; Internal</td>
+                    <td class="templat-summary px-gutter-sm py-2 font-body text-body-sm text-muted">Curah hujan hulu meningkat di {{das}}. Tim relawan harap bersiaga.</td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" data-edit-target="edit-waspada" class="edit-btn px-gutter-sm py-1 bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Edit</button>
+                    </td>
+                  </tr>
+                  <tr id="edit-waspada" class="edit-dropdown-row bg-canvas" data-parent-id="waspada" hidden>
+                    <td colspan="4" class="p-gutter-md">
+                      <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                          <span class="font-label text-label-sm uppercase text-primary">Edit Templat Pesan · WASPADA</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="kanal-waspada" class="font-label text-label-sm text-muted">Kanal</label>
+                          <select id="kanal-waspada" class="edit-kanal-select h-8 w-full rounded-sm border border-border bg-canvas px-gutter-sm font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="WhatsApp &amp; Sirene TTS">WhatsApp &amp; Sirene TTS</option>
+                            <option value="WhatsApp &amp; Web">WhatsApp &amp; Web</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Sirene TTS">Sirene TTS</option>
+                            <option value="Web &amp; Internal" selected>Web &amp; Internal</option>
+                          </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="textarea-waspada" class="font-label text-label-sm text-muted">Isi Templat Pesan</label>
+                          <textarea id="textarea-waspada" rows="2" class="edit-textarea w-full rounded-sm border border-border bg-canvas px-gutter-sm py-1.5 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">Curah hujan hulu meningkat di {{das}}. Tim relawan harap bersiaga.</textarea>
+                        </div>
+                        <div class="flex items-center justify-end gap-gutter-xs pt-1">
+                          <button type="button" data-cancel-target="edit-waspada" class="cancel-edit-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                          <button type="button" data-save-target="edit-waspada" class="save-edit-btn h-8 px-gutter-md bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Simpan</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: KLARIFIKASI -->
+                  <tr class="templat-row hover:bg-canvas cursor-pointer" data-row-id="klarifikasi" data-channels="WhatsApp" data-code="siagadas_klarifikasi_v2" data-level="KLARIFIKASI" data-status="PENDING" data-kanal="WhatsApp" data-body="KLARIFIKASI BPBD Sumbar: Peringatan sebelumnya di DAS 1 · Nagari 02 dibatalkan. Hasil verifikasi lapangan menunjukkan kondisi aman terkendali.">
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-terracotta text-on-terracotta rounded-sm font-label text-label-sm uppercase">KLARIFIKASI</span></td>
+                    <td class="templat-kanal px-gutter-sm py-2 font-body text-body-sm text-primary">WhatsApp</td>
+                    <td class="templat-summary px-gutter-sm py-2 font-body text-body-sm text-muted">Klarifikasi BPBD: Peringatan #{{alert_id}} dibatalkan. Kondisi {{nagari}} aman terkendali.</td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" data-edit-target="edit-klarifikasi" class="edit-btn px-gutter-sm py-1 bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Edit</button>
+                    </td>
+                  </tr>
+                  <tr id="edit-klarifikasi" class="edit-dropdown-row bg-canvas" data-parent-id="klarifikasi" hidden>
+                    <td colspan="4" class="p-gutter-md">
+                      <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                          <span class="font-label text-label-sm uppercase text-primary">Edit Templat Pesan · KLARIFIKASI</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="kanal-klarifikasi" class="font-label text-label-sm text-muted">Kanal</label>
+                          <select id="kanal-klarifikasi" class="edit-kanal-select h-8 w-full rounded-sm border border-border bg-canvas px-gutter-sm font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="WhatsApp &amp; Sirene TTS">WhatsApp &amp; Sirene TTS</option>
+                            <option value="WhatsApp &amp; Web">WhatsApp &amp; Web</option>
+                            <option value="WhatsApp" selected>WhatsApp</option>
+                            <option value="Sirene TTS">Sirene TTS</option>
+                            <option value="Web &amp; Internal">Web &amp; Internal</option>
+                          </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="textarea-klarifikasi" class="font-label text-label-sm text-muted">Isi Templat Pesan</label>
+                          <textarea id="textarea-klarifikasi" rows="2" class="edit-textarea w-full rounded-sm border border-border bg-canvas px-gutter-sm py-1.5 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">Klarifikasi BPBD: Peringatan #{{alert_id}} dibatalkan. Kondisi {{nagari}} aman terkendali.</textarea>
+                        </div>
+                        <div class="flex items-center justify-end gap-gutter-xs pt-1">
+                          <button type="button" data-cancel-target="edit-klarifikasi" class="cancel-edit-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                          <button type="button" data-save-target="edit-klarifikasi" class="save-edit-btn h-8 px-gutter-md bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Simpan</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: OPT_IN -->
+                  <tr class="templat-row hover:bg-canvas cursor-pointer" data-row-id="optin" data-channels="WhatsApp" data-code="siagadas_optin_warga" data-level="OPT_IN" data-status="DRAFT" data-kanal="WhatsApp" data-body="Selamat datang di layanan Peringatan Dini SiagaDAS BPBD Sumatera Barat. Balas YA untuk mengaktifkan notifikasi darurat wilayah Anda.">
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">OPT_IN</span></td>
+                    <td class="templat-kanal px-gutter-sm py-2 font-body text-body-sm text-primary">WhatsApp</td>
+                    <td class="templat-summary px-gutter-sm py-2 font-body text-body-sm text-muted">Selamat datang di layanan SiagaDAS BPBD Sumbar. Balas YA untuk konfirmasi.</td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" data-edit-target="edit-optin" class="edit-btn px-gutter-sm py-1 bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Edit</button>
+                    </td>
+                  </tr>
+                  <tr id="edit-optin" class="edit-dropdown-row bg-canvas" data-parent-id="optin" hidden>
+                    <td colspan="4" class="p-gutter-md">
+                      <div class="bg-surface border border-border rounded p-gutter-md flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                          <span class="font-label text-label-sm uppercase text-primary">Edit Templat Pesan · OPT_IN</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="kanal-optin" class="font-label text-label-sm text-muted">Kanal</label>
+                          <select id="kanal-optin" class="edit-kanal-select h-8 w-full rounded-sm border border-border bg-canvas px-gutter-sm font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="WhatsApp &amp; Sirene TTS">WhatsApp &amp; Sirene TTS</option>
+                            <option value="WhatsApp &amp; Web">WhatsApp &amp; Web</option>
+                            <option value="WhatsApp" selected>WhatsApp</option>
+                            <option value="Sirene TTS">Sirene TTS</option>
+                            <option value="Web &amp; Internal">Web &amp; Internal</option>
+                          </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                          <label for="textarea-optin" class="font-label text-label-sm text-muted">Isi Templat Pesan</label>
+                          <textarea id="textarea-optin" rows="2" class="edit-textarea w-full rounded-sm border border-border bg-canvas px-gutter-sm py-1.5 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">Selamat datang di layanan SiagaDAS BPBD Sumbar. Balas YA untuk konfirmasi.</textarea>
+                        </div>
+                        <div class="flex items-center justify-end gap-gutter-xs pt-1">
+                          <button type="button" data-cancel-target="edit-optin" class="cancel-edit-btn h-8 px-gutter-sm bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                          <button type="button" data-save-target="edit-optin" class="save-edit-btn h-8 px-gutter-md bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Simpan</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- KANAN (4 cols): Pratinjau Templat Terpilih -->
+          <aside class="lg:col-span-4 bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-xs pb-gutter-sm border-b border-border">
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Pratinjau Pesan</h2>
+              <span id="preview-status" class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">APPROVED</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Kode Templat</span>
+                <span id="preview-code" class="font-mono text-mono-code text-primary">siagadas_awas_v3</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Kanal</span>
+                <span id="preview-kanal" class="font-body text-body-sm text-primary">WhatsApp &amp; Sirene TTS</span>
+              </div>
+            </div>
+
+            <!-- Simulasi Pesan -->
+            <div class="bg-canvas border border-secondary rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-primary">SiagaDAS BPBD Sumbar</span>
+                <span class="font-body text-body-sm text-muted tabular-nums">14:24 WIB</span>
+              </div>
+              <p id="preview-body" class="font-body text-body-sm text-primary leading-relaxed">
+                PERINGATAN DINI AWAS — BPBD Sumbar: Terdeteksi kenaikan debit banjir bandang di DAS 1 · Nagari 05. Segera evakuasi ke titik kumpul SDN 02 Nagari 05.
+              </p>
+            </div>
+
+            <!-- Variabel Dinamis -->
+            <div class="flex flex-col gap-gutter-xs">
+              
+              
+            </div>
+
+            <div class="pt-gutter-sm border-t border-border flex items-center gap-gutter-xs">
+              
+              <button type="button" class="flex-1 h-8 px-gutter-sm bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Uji Kirim</button>
+            </div>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function setEditButtonState(btn, isOpen) {
+      btn.classList.toggle('bg-primary', isOpen);
+      btn.classList.toggle('text-on-primary', isOpen);
+      btn.classList.toggle('border-primary', isOpen);
+      btn.classList.toggle('bg-surface', !isOpen);
+      btn.classList.toggle('text-primary', !isOpen);
+      btn.classList.toggle('border-border', !isOpen);
+      btn.classList.toggle('hover:bg-canvas', !isOpen);
+    }
+
+    // Filter kanal
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('font-label', active);
+          b.classList.toggle('bg-surface', !active);
+          b.classList.toggle('text-primary', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('font-body', !active);
+        });
+        document.querySelectorAll('.templat-row').forEach(function (row) {
+          var channels = row.getAttribute('data-channels') || '';
+          var hideRow = filter !== 'ALL' && channels.indexOf(filter) === -1;
+          row.hidden = hideRow;
+          var rowId = row.getAttribute('data-row-id');
+          var dropdown = document.getElementById('edit-' + rowId);
+          if (dropdown && hideRow) {
+            dropdown.hidden = true;
+            var editBtn = row.querySelector('.edit-btn');
+            if (editBtn) setEditButtonState(editBtn, false);
+          }
+        });
+      });
+    });
+
+    // Toggle dropdown edit
+    document.querySelectorAll('.edit-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var targetId = btn.getAttribute('data-edit-target');
+        var dropdown = document.getElementById(targetId);
+        if (!dropdown) return;
+        var willOpen = dropdown.hidden;
+        document.querySelectorAll('.edit-dropdown-row').forEach(function (d) { d.hidden = true; });
+        document.querySelectorAll('.edit-btn').forEach(function (b) { setEditButtonState(b, false); });
+        if (willOpen) {
+          dropdown.hidden = false;
+          setEditButtonState(btn, true);
+        }
+      });
+    });
+
+    // Batal edit
+    document.querySelectorAll('.cancel-edit-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-cancel-target');
+        var dropdown = document.getElementById(targetId);
+        if (dropdown) dropdown.hidden = true;
+        var editBtn = document.querySelector('.edit-btn[data-edit-target="' + targetId + '"]');
+        if (editBtn) setEditButtonState(editBtn, false);
+      });
+    });
+
+    // Simpan edit
+    document.querySelectorAll('.save-edit-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-save-target');
+        var dropdown = document.getElementById(targetId);
+        if (!dropdown) return;
+        var parentId = dropdown.getAttribute('data-parent-id');
+        var parentRow = document.querySelector('.templat-row[data-row-id="' + parentId + '"]');
+        var textarea = dropdown.querySelector('.edit-textarea');
+        var kanalSelect = dropdown.querySelector('.edit-kanal-select');
+        if (parentRow && textarea) {
+          var newText = textarea.value.trim();
+          var summaryCell = parentRow.querySelector('.templat-summary');
+          if (summaryCell) summaryCell.textContent = newText;
+          parentRow.setAttribute('data-body', newText);
+          if (parentRow.classList.contains('bg-canvas')) {
+            document.getElementById('preview-body').textContent = newText;
+          }
+        }
+        if (parentRow && kanalSelect) {
+          var newKanal = kanalSelect.value;
+          var kanalCell = parentRow.querySelector('.templat-kanal');
+          if (kanalCell) kanalCell.textContent = newKanal;
+          parentRow.setAttribute('data-kanal', newKanal);
+          var channels = [];
+          if (newKanal.indexOf('WhatsApp') !== -1) channels.push('WhatsApp');
+          if (newKanal.indexOf('Sirene') !== -1) channels.push('Sirene');
+          if (newKanal.indexOf('Web') !== -1) channels.push('Web');
+          parentRow.setAttribute('data-channels', channels.join(','));
+          if (parentRow.classList.contains('bg-canvas')) {
+            var previewKanal = document.getElementById('preview-kanal');
+            if (previewKanal) previewKanal.textContent = newKanal;
+          }
+        }
+        dropdown.hidden = true;
+        var editBtn = document.querySelector('.edit-btn[data-edit-target="' + targetId + '"]');
+        if (editBtn) setEditButtonState(editBtn, false);
+      });
+    });
+
+    // Pilih baris untuk pratinjau
+    document.querySelectorAll('.templat-row').forEach(function (row) {
+      row.addEventListener('click', function () {
+        document.querySelectorAll('.templat-row').forEach(function (r) {
+          r.classList.remove('bg-canvas');
+        });
+        row.classList.add('bg-canvas');
+
+        var codeEl = document.getElementById('preview-code');
+        if (codeEl) codeEl.textContent = row.getAttribute('data-code');
+        var kanalEl = document.getElementById('preview-kanal');
+        if (kanalEl) kanalEl.textContent = row.getAttribute('data-kanal');
+        var bodyEl = document.getElementById('preview-body');
+        if (bodyEl) bodyEl.textContent = row.getAttribute('data-body');
+
+        var statusEl = document.getElementById('preview-status');
+        if (statusEl) {
+          var status = row.getAttribute('data-status');
+          statusEl.textContent = status;
+          statusEl.className = 'px-1.5 py-0.5 rounded-sm font-label text-label-sm uppercase ' +
+            (status === 'APPROVED' ? 'bg-secondary text-on-secondary' :
+             status === 'PENDING' ? 'bg-waspada text-on-waspada' :
+             'bg-canvas border border-border text-muted');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Klarifikasi Alarm Palsu — SiagaDAS -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klarifikasi Alarm Palsu — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="../dashboard-risiko/DashboardRisiko.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="../pemantauan-sensor/PemantauanSensor.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="../antrean-validasi/AntreanValidasi.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="../peringatan-pengiriman/PeringatanPengiriman.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="body-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="body-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (matching sibling shell) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Klarifikasi Alarm Palsu</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Dot, Refresh Icon, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- TOP FLAT 3-TAB BAR -->
+        <div class="bg-surface border border-border rounded-lg px-gutter-base pt-gutter-md flex flex-wrap items-center gap-gutter-lg" role="navigation" aria-label="Bagian Peringatan dan Pengiriman">
+          <a href="../peringatan-pengiriman/PeringatanPengiriman.html" class="pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Log Peringatan &amp; Distribusi</a>
+          <a href="../templat-pesan/TemplatPesan.html" class="pb-gutter-md border-b-2 border-transparent font-body text-body-md text-muted hover:text-primary">Templat Pesan</a>
+          <span aria-current="page" class="pb-gutter-md border-b-2 border-primary font-label text-label-md text-primary">Klarifikasi Alarm Palsu (2)</span>
+        </div>
+
+        <!-- MAIN WORKSPACE: 7 COLS LIST + 5 COLS DETAIL -->
+        <section aria-label="Daftar dan Detail Klarifikasi Alarm Palsu" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-base items-start">
+
+          <!-- KIRI (7 cols): Daftar Insiden Alarm Palsu -->
+          <article class="lg:col-span-7 bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+              <div>
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Daftar Klarifikasi Alarm Palsu</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Insiden yang ditandai sebagai alarm palsu beserta hitung mundur tenggat klarifikasi 48 jam</p>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">1 Terkirim · 1 Belum Dikirim</span>
+            </div>
+
+            <div class="w-full border border-border rounded overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-canvas border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">ID Insiden</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">DAS / Nagari</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Tenggat 48 Jam</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Status Pengiriman</th>
+                    <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle bg-surface">
+                  <tr class="klarifikasi-row bg-canvas cursor-pointer" data-id="#1018" data-lokasi="DAS 1 · Nagari 02" data-waktu="08:30 WIB" data-tenggat="42:05:18" data-status="TERKIRIM (100%)" data-status-type="sent" data-alasan="Anomali pembacaan sensor curah hujan saat pemeliharaan lapangan; verifikasi relawan menyatakan debit sungai normal." data-pesan="KLARIFIKASI BPBD Sumbar: Peringatan sebelumnya di DAS 1 · Nagari 02 dibatalkan. Hasil verifikasi lapangan menunjukkan kondisi aman terkendali." data-wa="184 / 184 Kontak (100%)" data-relawan="3 / 3 Relawan Diterima" data-btn="Kirim Ulang Klarifikasi">
+                    <td class="px-gutter-sm py-2 font-mono text-mono-code text-primary">#1018</td>
+                    <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">DAS 1 · Nagari 02</td>
+                    <td class="px-gutter-sm py-2 font-mono text-mono-code text-primary tabular-nums">42:05:18</td>
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">TERKIRIM</span></td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" class="px-gutter-sm py-1 bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Lihat Detail</button>
+                    </td>
+                  </tr>
+                  <tr class="klarifikasi-row hover:bg-canvas cursor-pointer" data-id="#1012" data-lokasi="DAS 2 · Nagari 09" data-waktu="Kemarin, 19:15 WIB" data-tenggat="11:32:40" data-status="BELUM DIKIRIM" data-status-type="queued" data-alasan="Gangguan sinyal sementara pada stasiun muka air hilir memicu ambang SIAGA otomatis; konfirmasi pos jaga menyatakan aman." data-pesan="KLARIFIKASI BPBD Sumbar: Peringatan sebelumnya di DAS 2 · Nagari 09 dibatalkan. Kondisi sungai terpantau aman dan terkendali." data-wa="0 / 126 Kontak (Belum Dikirim)" data-relawan="2 / 2 Relawan Siap" data-btn="Kirim Klarifikasi">
+                    <td class="px-gutter-sm py-2 font-mono text-mono-code text-primary">#1012</td>
+                    <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">DAS 2 · Nagari 09</td>
+                    <td class="px-gutter-sm py-2 font-mono text-mono-code text-primary tabular-nums">11:32:40</td>
+                    <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">BELUM DIKIRIM</span></td>
+                    <td class="px-gutter-sm py-2 text-right">
+                      <button type="button" class="px-gutter-sm py-1 bg-surface text-secondary-ink border border-secondary rounded-sm font-label text-label-sm hover:bg-canvas">Kirim Klarifikasi</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- KANAN (5 cols): Detail & Pesan Klarifikasi -->
+          <aside class="lg:col-span-5 bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs pb-gutter-sm border-b border-border">
+              <div>
+                <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Detail Klarifikasi <span id="detail-id" class="font-mono">#1018</span></h2>
+                <p id="detail-lokasi" data-design-text-token="body-sm" class="font-body text-body-sm text-muted">DAS 1 · Nagari 02 · 08:30 WIB</p>
+              </div>
+              <span id="detail-status" class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">TERKIRIM (100%)</span>
+            </div>
+
+            <!-- Sisa Tenggat -->
+            <div class="bg-canvas border border-border rounded p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Sisa Tenggat 48 Jam</span>
+              <span id="detail-tenggat" class="font-mono text-headline-card text-primary tabular-nums">42:05:18</span>
+            </div>
+
+            <!-- Alasan Pembatalan -->
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Alasan Penandaan Alarm Palsu</span>
+              <p id="detail-alasan" class="font-body text-body-sm text-primary leading-relaxed">
+                Anomali pembacaan sensor curah hujan saat pemeliharaan lapangan; verifikasi relawan menyatakan debit sungai normal.
+              </p>
+            </div>
+
+            <!-- Pesan Klarifikasi WhatsApp -->
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-muted">Pesan Klarifikasi WhatsApp</span>
+              <div class="bg-canvas border border-secondary rounded p-gutter-sm">
+                <p id="detail-pesan" class="font-body text-body-sm text-primary leading-relaxed">
+                  KLARIFIKASI BPBD Sumbar: Peringatan sebelumnya di DAS 1 · Nagari 02 dibatalkan. Hasil verifikasi lapangan menunjukkan kondisi aman terkendali.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan Distribusi -->
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="border border-border rounded p-gutter-sm bg-surface">
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">WhatsApp Warga</div>
+                <div id="detail-wa" class="font-body text-body-sm text-primary tabular-nums mt-0.5">184 / 184 Kontak (100%)</div>
+              </div>
+              <div class="border border-border rounded p-gutter-sm bg-surface">
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Relawan Pendamping</div>
+                <div id="detail-relawan" class="font-body text-body-sm text-primary tabular-nums mt-0.5">3 / 3 Relawan Diterima</div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-border flex items-center gap-gutter-xs">
+              <button type="button" class="flex-1 h-8 px-gutter-sm bg-surface text-primary border border-primary rounded-sm font-label text-label-sm hover:bg-canvas">Unduh Bukti Log</button>
+              <button id="detail-action-btn" type="button" class="flex-1 h-8 px-gutter-sm bg-secondary text-on-secondary rounded-sm font-label text-label-sm">Kirim Ulang Klarifikasi</button>
+            </div>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.klarifikasi-row').forEach(function (row) {
+      row.addEventListener('click', function () {
+        document.querySelectorAll('.klarifikasi-row').forEach(function (r) {
+          r.classList.remove('bg-canvas');
+        });
+        row.classList.add('bg-canvas');
+
+        document.getElementById('detail-id').textContent = row.getAttribute('data-id');
+        document.getElementById('detail-lokasi').textContent = row.getAttribute('data-lokasi') + ' · ' + row.getAttribute('data-waktu');
+        document.getElementById('detail-tenggat').textContent = row.getAttribute('data-tenggat');
+        document.getElementById('detail-alasan').textContent = row.getAttribute('data-alasan');
+        document.getElementById('detail-pesan').textContent = row.getAttribute('data-pesan');
+        document.getElementById('detail-wa').textContent = row.getAttribute('data-wa');
+        document.getElementById('detail-relawan').textContent = row.getAttribute('data-relawan');
+        document.getElementById('detail-action-btn').textContent = row.getAttribute('data-btn');
+
+        var statusEl = document.getElementById('detail-status');
+        statusEl.textContent = row.getAttribute('data-status');
+        var isSent = row.getAttribute('data-status-type') === 'sent';
+        statusEl.className = 'px-1.5 py-0.5 rounded-sm font-label text-label-sm uppercase ' +
+          (isSent ? 'bg-secondary text-on-secondary' : 'bg-waspada text-on-waspada');
+      });
+    });
+  </script>
+
+
+</body></html>

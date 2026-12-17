@@ -1,0 +1,983 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventaris &amp; Rentan — SiagaDAS Pusdalops BPBD Sumatera Barat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#264653',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2A9D8F',
+        'secondary-ink': '#1E7368',
+        'on-secondary': '#262626',
+        'waspada': '#E9C46A',
+        'on-waspada': '#264653',
+        'siaga': '#F4A261',
+        'siaga-ink': '#9A5114',
+        'on-siaga': '#264653',
+        'terracotta': '#EE8959',
+        'on-terracotta': '#223E4A',
+        'awas': '#E76F51',
+        'awas-ink': '#B54024',
+        'awas-foreground': '#FFFFFF',
+        'canvas': '#F4F6F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#264653',
+        'muted': '#5C6B73',
+        'border': '#D8DFE2',
+        'border-subtle': '#E8ECEE',
+        'sidebar-divider': '#355764',
+        'sidebar-text': '#E2E8EB',
+        'sidebar-muted': '#A8BDC4',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-page': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-card': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-timer': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. FIXED LEFT SIDEBAR (240px width, solid #264653) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-primary text-sidebar-text flex flex-col justify-between border-r border-sidebar-divider" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-base flex items-center gap-gutter-sm border-b border-sidebar-divider">
+          <div class="w-8 h-8 rounded-sm bg-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 12.5c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+              <path d="M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5 0"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-design-text-token="headline-card" class="font-headline text-headline-card text-on-primary leading-tight">SiagaDAS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Pusdalops BPBD Sumbar</div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Navigasi Utama">
+          <!-- Group 1: UTAMA -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">UTAMA</div>
+
+            <a href="../dashboard-risiko/DashboardRisiko.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard Risiko</span>
+              </span>
+            </a>
+
+            <a href="../pemantauan-sensor/PemantauanSensor.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="body-md">Pemantauan Sensor</span>
+              </span>
+            </a>
+
+            <a href="../antrean-validasi/AntreanValidasi.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                <span data-design-text-token="body-md">Antrean Validasi</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-awas text-on-secondary rounded-sm font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </a>
+
+            <a href="../peringatan-pengiriman/PeringatanPengiriman.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="body-md">Peringatan &amp; Pengiriman</span>
+              </span>
+            </a>
+
+            <a href="#inventaris-rentan" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="label-md">Inventaris &amp; Rentan</span>
+              </span>
+            </a>
+
+            <a href="#peta-evakuasi" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                <span data-design-text-token="body-md">Peta &amp; Jalur Evakuasi</span>
+              </span>
+            </a>
+
+            <a href="#latihan-nagari" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="body-md">Latihan &amp; Laporan Nagari</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group 2: ADMINISTRASI -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div data-design-text-token="label-sm" class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ADMINISTRASI</div>
+
+            <a href="#manajemen-akun" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-md">Manajemen Akun &amp; RBAC</span>
+              </span>
+            </a>
+
+            <a href="#data-master" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="body-md">Data Master &amp; Ambang</span>
+              </span>
+            </a>
+
+            <a href="#audit-log" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded-sm text-sidebar-text hover:bg-sidebar-divider font-body text-body-md transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span data-design-text-token="body-md">Audit Log &amp; API CAP</span>
+              </span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-divider flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Operator BPBD</div>
+            <div data-design-text-token="body-sm" class="font-body text-body-sm text-sidebar-muted">A1 · Pusdalops</div>
+          </div>
+          <button type="button" aria-label="Ciutkan sidebar" class="w-7 h-7 inline-flex items-center justify-center rounded-sm border border-sidebar-divider text-sidebar-text hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+        <button type="button" class="w-full py-1.5 px-gutter-sm rounded-sm border border-sidebar-muted text-sidebar-text font-label text-label-md hover:bg-sidebar-divider transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. TOP NAVBAR (matching sibling shell) -->
+      <header class="min-h-16 py-gutter-xs bg-surface border-b border-border px-gutter-base flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
+        <!-- Left: Page Title + Timestamp -->
+        <div class="flex items-baseline gap-gutter-sm shrink-0">
+          <h1 data-design-text-token="headline-page" class="font-headline text-headline-page text-primary">Inventaris &amp; Rentan</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted tabular-nums">Diperbarui 14:25 WIB</span>
+        </div>
+
+        <!-- Right: Status Dot, Refresh Icon, Notifications, Role Chip -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <div class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WebSocket Terhubung" class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Muat ulang data" class="h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi: 3 belum dibaca" class="relative h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center shrink-0 hover:bg-canvas transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 bg-awas text-on-secondary rounded-sm font-label text-label-sm inline-flex items-center justify-center tabular-nums">3</span>
+          </button>
+
+          <span data-design-text-token="label-sm" class="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center shrink-0 font-label text-label-sm text-primary">A1 · Pusdalops</span>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT AREA -->
+      <main class="p-page-margin flex flex-col gap-gutter-base">
+
+        <!-- 1. CONTAINER PALING ATAS: BUTTON DAS1, DAS2, DAS3 -->
+        <section aria-label="Pemilihan Daerah Aliran Sungai" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Wilayah Daerah Aliran Sungai</h2>
+            <p id="active-das-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-muted">DAS 1 · Batang Arau — 5 Warga Rentan · 5 Aset Kritis</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0" role="group" aria-label="Pilih DAS">
+            <button type="button" data-das="das1" class="das-filter-btn h-9 px-gutter-md bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change">DAS 1</button>
+            <button type="button" data-das="das2" class="das-filter-btn h-9 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-md hover:bg-canvas transition-colors duration-state-change ease-state-change">DAS 2</button>
+            <button type="button" data-das="das3" class="das-filter-btn h-9 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-md hover:bg-canvas transition-colors duration-state-change ease-state-change">DAS 3</button>
+          </div>
+        </section>
+
+        <!-- 2. CONTAINER PENDUDUK -->
+        <section aria-label="Daftar Penduduk dan Kelompok Rentan" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Penduduk &amp; Kelompok Rentan</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Daftar warga rentan, status kontak darurat, dan relawan pendamping per wilayah DAS</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+              <div class="relative min-w-[210px]">
+                <span class="material-symbols-outlined text-[16px] text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="search-resident" type="search" placeholder="Cari nama atau alamat..." aria-label="Cari nama atau alamat" class="h-9 w-full pl-8 pr-gutter-sm rounded-sm border border-border bg-canvas font-body text-body-sm text-primary placeholder:text-muted focus:border-secondary focus:ring-0">
+              </div>
+              <button type="button" class="h-9 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-secondary transition-colors duration-state-change ease-state-change shrink-0">+ Tambah Warga</button>
+            </div>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Nama</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Alamat</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">No. HP</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Jenis Kerentanan</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Relawan Pendamping</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="resident-tbody" class="divide-y divide-border-subtle bg-surface">
+                <!-- DAS 1 -->
+                <tr class="resident-row hover:bg-canvas" data-das="das1" data-row-id="res-1" data-search="datuk m. sutan jorong koto baru rt 02 rw 01 nagari 05">
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Datuk M. Sutan</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Koto Baru, RT 02 / RW 01, Nagari 05</td>
+                  <td class="col-hp px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">NO-PHONE</span></td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-awas text-awas-ink rounded-sm font-label text-label-sm uppercase">LANSIA</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Datuk M. Sutan" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="R. Hendra" selected>R. Hendra</option>
+                      <option value="S. Aminah">S. Aminah</option>
+                      <option value="M. Yusuf">M. Yusuf</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Datuk M. Sutan" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Datuk M. Sutan" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-1" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Datuk M. Sutan</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Datuk M. Sutan" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Koto Baru, RT 02 / RW 01, Nagari 05" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="NO-PHONE" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA" selected>LANSIA</option>
+                            <option value="DISABILITAS">DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL">BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="resident-row hover:bg-canvas" data-das="das1" data-row-id="res-2" data-search="hj. rosmawarti jorong pasar lama rt 01 rw 03 nagari 05">
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Hj. Rosmawarti</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Pasar Lama, RT 01 / RW 03, Nagari 05</td>
+                  <td class="col-hp px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">NO-PHONE</span></td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-awas text-awas-ink rounded-sm font-label text-label-sm uppercase">DISABILITAS</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Hj. Rosmawarti" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="R. Hendra">R. Hendra</option>
+                      <option value="S. Aminah" selected>S. Aminah</option>
+                      <option value="M. Yusuf">M. Yusuf</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Hj. Rosmawarti" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Hj. Rosmawarti" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-2" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Hj. Rosmawarti</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Hj. Rosmawarti" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Pasar Lama, RT 01 / RW 03, Nagari 05" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="NO-PHONE" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA">LANSIA</option>
+                            <option value="DISABILITAS" selected>DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL">BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="resident-row hover:bg-canvas" data-das="das1" data-row-id="res-3" data-search="nurhaliza jorong lembah hulu rt 04 rw 02 nagari 05">
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Nurhaliza</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Lembah Hulu, RT 04 / RW 02, Nagari 05</td>
+                  <td class="col-hp px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">+62 813-xxxx-892</td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-siaga text-siaga-ink rounded-sm font-label text-label-sm uppercase">BALITA_IBU_HAMIL</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Nurhaliza" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="R. Hendra" selected>R. Hendra</option>
+                      <option value="S. Aminah">S. Aminah</option>
+                      <option value="M. Yusuf">M. Yusuf</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Nurhaliza" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Nurhaliza" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-3" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Nurhaliza</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Nurhaliza" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Lembah Hulu, RT 04 / RW 02, Nagari 05" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="+62 813-xxxx-892" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA">LANSIA</option>
+                            <option value="DISABILITAS">DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL" selected>BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="resident-row hover:bg-canvas" data-das="das1" data-row-id="res-4" data-search="budiarto jorong lembah hulu rt 04 rw 02 nagari 05">
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Budiarto</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Lembah Hulu, RT 04 / RW 02, Nagari 05</td>
+                  <td class="col-hp px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">+62 852-xxxx-104</td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-awas text-awas-ink rounded-sm font-label text-label-sm uppercase">LANSIA</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Budiarto" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="R. Hendra">R. Hendra</option>
+                      <option value="S. Aminah">S. Aminah</option>
+                      <option value="M. Yusuf" selected>M. Yusuf</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Budiarto" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Budiarto" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-4" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Budiarto</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Budiarto" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Lembah Hulu, RT 04 / RW 02, Nagari 05" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="+62 852-xxxx-104" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA" selected>LANSIA</option>
+                            <option value="DISABILITAS">DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL">BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="resident-row hover:bg-canvas" data-das="das1" data-row-id="res-5" data-search="nenek s. mariah jorong sungai jernih rt 03 rw 01 nagari 05">
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Nenek S. Mariah</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Sungai Jernih, RT 03 / RW 01, Nagari 05</td>
+                  <td class="col-hp px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">NO-PHONE</span></td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-awas text-awas-ink rounded-sm font-label text-label-sm uppercase">LANSIA</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Nenek S. Mariah" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="R. Hendra">R. Hendra</option>
+                      <option value="S. Aminah" selected>S. Aminah</option>
+                      <option value="M. Yusuf">M. Yusuf</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Nenek S. Mariah" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Nenek S. Mariah" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-5" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Nenek S. Mariah</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Nenek S. Mariah" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Sungai Jernih, RT 03 / RW 01, Nagari 05" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="NO-PHONE" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA" selected>LANSIA</option>
+                            <option value="DISABILITAS">DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL">BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- DAS 2 -->
+                <tr class="resident-row hover:bg-canvas" data-das="das2" data-row-id="res-6" data-search="h. zulkifli jorong koto gadang nagari 11" hidden>
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">H. Zulkifli</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Koto Gadang, RT 01 / RW 02, Nagari 11</td>
+                  <td class="col-hp px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">+62 812-xxxx-331</td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-awas text-awas-ink rounded-sm font-label text-label-sm uppercase">LANSIA</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk H. Zulkifli" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="F. Rahman" selected>F. Rahman</option>
+                      <option value="D. Kartika">D. Kartika</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data H. Zulkifli" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data H. Zulkifli" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-6" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — H. Zulkifli</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="H. Zulkifli" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Koto Gadang, RT 01 / RW 02, Nagari 11" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="+62 812-xxxx-331" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA" selected>LANSIA</option>
+                            <option value="DISABILITAS">DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL">BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="resident-row hover:bg-canvas" data-das="das2" data-row-id="res-7" data-search="siti rahma jorong bukit tinggi nagari 11" hidden>
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Siti Rahma</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Bukit Tinggi, RT 03 / RW 01, Nagari 11</td>
+                  <td class="col-hp px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">NO-PHONE</span></td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-siaga text-siaga-ink rounded-sm font-label text-label-sm uppercase">BALITA_IBU_HAMIL</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Siti Rahma" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="F. Rahman">F. Rahman</option>
+                      <option value="D. Kartika" selected>D. Kartika</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Siti Rahma" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Siti Rahma" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-7" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Siti Rahma</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Siti Rahma" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Bukit Tinggi, RT 03 / RW 01, Nagari 11" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="NO-PHONE" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA">LANSIA</option>
+                            <option value="DISABILITAS">DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL" selected>BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- DAS 3 -->
+                <tr class="resident-row hover:bg-canvas" data-das="das3" data-row-id="res-8" data-search="amiruddin jorong muaro nagari 16" hidden>
+                  <td class="col-nama px-gutter-sm py-2 font-body text-body-sm text-primary">Amiruddin</td>
+                  <td class="col-alamat px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Muaro, RT 02 / RW 04, Nagari 16</td>
+                  <td class="col-hp px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">NO-PHONE</span></td>
+                  <td class="col-kerentanan px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-surface border border-awas text-awas-ink rounded-sm font-label text-label-sm uppercase">DISABILITAS</span></td>
+                  <td class="col-relawan px-gutter-sm py-2">
+                    <select aria-label="Pilih relawan pendamping untuk Amiruddin" class="h-8 min-w-[140px] rounded-sm border border-border bg-surface pl-gutter-sm pr-8 font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                      <option value="A. Fauzi" selected>A. Fauzi</option>
+                      <option value="N. Putri">N. Putri</option>
+                      <option value>Belum ditugaskan</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-sm py-2">
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" aria-expanded="false" aria-label="Edit data Amiruddin" class="edit-resident-btn h-8 w-8 bg-surface text-primary border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus data Amiruddin" class="delete-resident-btn h-8 w-8 bg-surface text-awas-ink border border-border rounded-sm inline-flex items-center justify-center hover:bg-canvas transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="edit-resident-dropdown-row bg-canvas" data-for-row="res-8" hidden>
+                  <td colspan="6" class="p-gutter-md border-t border-border">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <div class="font-label text-label-md text-primary">Edit Data Warga — Amiruddin</div>
+                      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm">
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Nama</label>
+                          <input type="text" data-field="nama" value="Amiruddin" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Alamat</label>
+                          <input type="text" data-field="alamat" value="Jorong Muaro, RT 02 / RW 04, Nagari 16" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">No. HP</label>
+                          <input type="text" data-field="hp" value="NO-PHONE" class="h-8 w-full px-gutter-sm rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                        </div>
+                        <div>
+                          <label class="block font-label text-label-sm text-muted mb-1">Jenis Kerentanan</label>
+                          <select data-field="kerentanan" class="h-8 w-full pl-gutter-sm pr-8 rounded-sm border border-border bg-surface font-body text-body-sm text-primary focus:border-secondary focus:ring-0">
+                            <option value="LANSIA">LANSIA</option>
+                            <option value="DISABILITAS" selected>DISABILITAS</option>
+                            <option value="BALITA_IBU_HAMIL">BALITA_IBU_HAMIL</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-gutter-xs">
+                        <button type="button" class="cancel-edit-btn h-8 px-gutter-md bg-surface text-primary border border-border rounded-sm font-label text-label-sm hover:bg-canvas">Batal</button>
+                        <button type="button" class="save-edit-btn h-8 px-gutter-md bg-primary text-on-primary rounded-sm font-label text-label-sm hover:bg-secondary">Simpan</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. TABEL ASET KRITIS PADA DAS TERPILIH -->
+        <section aria-label="Aset Kritis Wilayah" class="bg-surface border border-border rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div>
+              <h2 id="aset-title" data-design-text-token="headline-card" class="font-headline text-headline-card text-primary">Aset Kritis — DAS 1</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Daftar sekolah, puskesmas, rumah ibadah, jembatan, dan kantor nagari beserta kapasitas dan koordinat</p>
+            </div>
+            <button type="button" class="h-9 px-gutter-md bg-surface text-primary border border-primary rounded-sm font-label text-label-md hover:bg-canvas transition-colors duration-state-change ease-state-change shrink-0">+ Tambah Aset</button>
+          </div>
+
+          <div class="w-full border border-border rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-canvas border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Nama Aset</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Kategori</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Lokasi / Nagari</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Kapasitas</th>
+                  <th scope="col" class="px-gutter-sm py-2 font-label text-label-sm uppercase text-primary">Koordinat</th>
+                </tr>
+              </thead>
+              <tbody id="aset-tbody" class="divide-y divide-border-subtle bg-surface">
+                <!-- DAS 1 -->
+                <tr class="aset-row hover:bg-canvas" data-das="das1">
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">SDN 02 Nagari 05</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">Sekolah</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Koto Baru · Nagari 05</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">350 jiwa</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.9471, 100.4172</td>
+                </tr>
+                <tr class="aset-row hover:bg-canvas" data-das="das1">
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Puskesmas Nagari 05</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">Puskesmas</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Pasar Lama · Nagari 05</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">45 tempat tidur</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.9498, 100.4210</td>
+                </tr>
+                <tr class="aset-row hover:bg-canvas" data-das="das1">
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Masjid Raya Nagari 05</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">Rumah Ibadah</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Lembah Hulu · Nagari 05</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">500 jiwa</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.9512, 100.4185</td>
+                </tr>
+                <tr class="aset-row hover:bg-canvas" data-das="das1">
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Jembatan Hulu Nagari 05</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-waspada text-on-waspada rounded-sm font-label text-label-sm uppercase">Jembatan</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Sungai Jernih · Nagari 05</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">Akses Utama 12 ton</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.9420, 100.4104</td>
+                </tr>
+                <tr class="aset-row hover:bg-canvas" data-das="das1">
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Kantor Wali Nagari 05</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">Kantor Nagari</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Pasar Lama · Nagari 05</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">120 jiwa (Posko)</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.9504, 100.4198</td>
+                </tr>
+
+                <!-- DAS 2 -->
+                <tr class="aset-row hover:bg-canvas" data-das="das2" hidden>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">SMPN 01 Nagari 11</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">Sekolah</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Koto Gadang · Nagari 11</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">420 jiwa</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.8814, 100.3820</td>
+                </tr>
+                <tr class="aset-row hover:bg-canvas" data-das="das2" hidden>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Pustu Nagari 11</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm font-label text-label-sm uppercase">Puskesmas</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Bukit Tinggi · Nagari 11</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">20 tempat tidur</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-0.8842, 100.3851</td>
+                </tr>
+
+                <!-- DAS 3 -->
+                <tr class="aset-row hover:bg-canvas" data-das="das3" hidden>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary">Kantor Wali Nagari 16</td>
+                  <td class="px-gutter-sm py-2"><span class="px-1.5 py-0.5 bg-canvas border border-border text-primary rounded-sm font-label text-label-sm uppercase">Kantor Nagari</span></td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-muted">Jorong Muaro · Nagari 16</td>
+                  <td class="px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums">150 jiwa (Posko)</td>
+                  <td class="px-gutter-sm py-2 font-mono text-mono-code text-muted tabular-nums">-1.0125, 100.4610</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    var currentDas = 'das1';
+    var dasMeta = {
+      das1: { label: 'DAS 1', summary: 'DAS 1 · Batang Arau — 5 Warga Rentan · 5 Aset Kritis' },
+      das2: { label: 'DAS 2', summary: 'DAS 2 · Batang Kuranji — 2 Warga Rentan · 2 Aset Kritis' },
+      das3: { label: 'DAS 3', summary: 'DAS 3 · Batang Anai — 1 Warga Rentan · 1 Aset Kritis' }
+    };
+
+    function closeAllEditDropdowns() {
+      document.querySelectorAll('.edit-resident-dropdown-row').forEach(function (dd) {
+        dd.hidden = true;
+      });
+      document.querySelectorAll('.edit-resident-btn').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function updateInventarisView() {
+      closeAllEditDropdowns();
+      var q = (document.getElementById('search-resident').value || '').toLowerCase().trim();
+      document.querySelectorAll('.resident-row').forEach(function (row) {
+        var matchDas = row.getAttribute('data-das') === currentDas;
+        var text = row.getAttribute('data-search') || '';
+        var matchSearch = !q || text.indexOf(q) !== -1;
+        row.hidden = !(matchDas && matchSearch);
+      });
+      document.querySelectorAll('.aset-row').forEach(function (row) {
+        row.hidden = row.getAttribute('data-das') !== currentDas;
+      });
+      document.getElementById('active-das-summary').textContent = dasMeta[currentDas].summary;
+      document.getElementById('aset-title').textContent = 'Aset Kritis — ' + dasMeta[currentDas].label;
+    }
+
+    document.querySelectorAll('.das-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentDas = btn.getAttribute('data-das');
+        document.querySelectorAll('.das-filter-btn').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-on-primary', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('bg-surface', !active);
+          b.classList.toggle('text-primary', !active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('hover:bg-canvas', !active);
+        });
+        updateInventarisView();
+      });
+    });
+
+    document.getElementById('search-resident').addEventListener('input', updateInventarisView);
+
+    document.getElementById('resident-tbody').addEventListener('click', function (e) {
+      var editBtn = e.target.closest('.edit-resident-btn');
+      if (editBtn) {
+        var row = editBtn.closest('.resident-row');
+        var rowId = row.getAttribute('data-row-id');
+        var dropdown = document.querySelector('.edit-resident-dropdown-row[data-for-row="' + rowId + '"]');
+        if (dropdown) {
+          var willOpen = dropdown.hidden;
+          closeAllEditDropdowns();
+          dropdown.hidden = !willOpen;
+          editBtn.setAttribute('aria-expanded', String(willOpen));
+        }
+        return;
+      }
+
+      var cancelBtn = e.target.closest('.cancel-edit-btn');
+      if (cancelBtn) {
+        closeAllEditDropdowns();
+        return;
+      }
+
+      var saveBtn = e.target.closest('.save-edit-btn');
+      if (saveBtn) {
+        var dropdownRow = saveBtn.closest('.edit-resident-dropdown-row');
+        var rowId = dropdownRow.getAttribute('data-for-row');
+        var targetRow = document.querySelector('.resident-row[data-row-id="' + rowId + '"]');
+        if (targetRow) {
+          var nama = dropdownRow.querySelector('[data-field="nama"]').value.trim();
+          var alamat = dropdownRow.querySelector('[data-field="alamat"]').value.trim();
+          var hp = dropdownRow.querySelector('[data-field="hp"]').value.trim();
+          var kerentanan = dropdownRow.querySelector('[data-field="kerentanan"]').value;
+
+          if (nama) targetRow.querySelector('.col-nama').textContent = nama;
+          if (alamat) targetRow.querySelector('.col-alamat').textContent = alamat;
+          var hpCell = targetRow.querySelector('.col-hp');
+          if (hp.toUpperCase() === 'NO-PHONE' || hp === '') {
+            hpCell.innerHTML = '<span class="px-1.5 py-0.5 bg-siaga text-on-siaga rounded-sm font-label text-label-sm uppercase">NO-PHONE</span>';
+          } else {
+            hpCell.className = 'col-hp px-gutter-sm py-2 font-body text-body-sm text-primary tabular-nums';
+            hpCell.textContent = hp;
+          }
+          var kerentananBadge = targetRow.querySelector('.col-kerentanan span');
+          if (kerentananBadge) {
+            kerentananBadge.textContent = kerentanan;
+          }
+          targetRow.setAttribute('data-search', (nama + ' ' + alamat).toLowerCase());
+        }
+        closeAllEditDropdowns();
+        return;
+      }
+
+      var deleteBtn = e.target.closest('.delete-resident-btn');
+      if (deleteBtn) {
+        var row = deleteBtn.closest('.resident-row');
+        var rowId = row.getAttribute('data-row-id');
+        var dropdown = document.querySelector('.edit-resident-dropdown-row[data-for-row="' + rowId + '"]');
+        if (dropdown) dropdown.remove();
+        row.remove();
+      }
+    });
+  </script>
+
+
+</body></html>
