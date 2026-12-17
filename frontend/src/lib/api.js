@@ -454,3 +454,140 @@ export function fetchDasListRequest(params = {}) {
 export function fetchNagarisRequest(params = {}) {
   return apiFetch(`/nagaris${buildQueryString(params)}`, { method: 'GET' });
 }
+
+export function createDasRequest(payload) {
+  return apiFetch('/das', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function updateDasRequest(dasId, payload) {
+  return apiFetch(`/das/${encodeURIComponent(dasId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createNagariRequest(payload) {
+  return apiFetch('/nagaris', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function updateNagariRequest(nagariId, payload) {
+  return apiFetch(`/nagaris/${encodeURIComponent(nagariId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchStationsAdminRequest(params = {}) {
+  return apiFetch(`/stations${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createStationRequest(payload) {
+  return apiFetch('/stations', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function updateStationRequest(stationCode, payload) {
+  return apiFetch(`/stations/${encodeURIComponent(stationCode)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchSirensAdminRequest(params = {}) {
+  return apiFetch(`/sirens${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createSirenRequest(payload) {
+  return apiFetch('/sirens', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function updateSirenRequest(sirenId, payload) {
+  return apiFetch(`/sirens/${encodeURIComponent(sirenId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function rotateSirenTokenRequest(sirenId) {
+  return apiFetch(`/sirens/${encodeURIComponent(sirenId)}/rotate-token`, {
+    method: 'POST',
+  });
+}
+
+export function fetchDeviceTokensRequest(params = {}) {
+  return apiFetch(`/device-tokens${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function issueDeviceTokenRequest(payload) {
+  return apiFetch('/device-tokens', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function revokeDeviceTokenRequest(tokenId) {
+  return apiFetch(`/device-tokens/${encodeURIComponent(tokenId)}/revoke`, {
+    method: 'POST',
+  });
+}
+
+export function fetchThresholdsRequest(params = {}) {
+  return apiFetch(`/thresholds${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createThresholdRequest(payload) {
+  return apiFetch('/thresholds', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function activateThresholdRequest(thresholdVersionId, payload = {}) {
+  return apiFetch(`/thresholds/${encodeURIComponent(thresholdVersionId)}/activate`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchEmergencyContactsRequest(params = {}) {
+  return apiFetch(`/emergency-contacts${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createEmergencyContactRequest(payload) {
+  return apiFetch('/emergency-contacts', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export function updateEmergencyContactRequest(contactId, payload) {
+  return apiFetch(`/emergency-contacts/${encodeURIComponent(contactId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteEmergencyContactRequest(contactId) {
+  return apiFetch(`/emergency-contacts/${encodeURIComponent(contactId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export function fetchAuditLogsRequest(params = {}) {
+  return apiFetch(`/audit-logs${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function fetchInteropCapJsonRequest(params = {}) {
+  return apiFetch(`/interop/cap.json${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export async function fetchInteropCapXmlRequest(params = {}) {
+  const token = getStoredToken();
+  const headers = { Accept: 'application/cap+xml, application/xml, text/xml' };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  const response = await fetch(`${API_BASE_URL}/interop/cap.xml${buildQueryString(params)}`, {
+    method: 'GET',
+    headers,
+  });
+  const text = await response.text();
+  if (!response.ok) {
+    throw new Error(`Gagal memuat CAP XML (status ${response.status}).`);
+  }
+  return text;
+}
+
+export function fetchInteropGeoJsonRequest(params = {}) {
+  return apiFetch(`/interop/geojson${buildQueryString(params)}`, { method: 'GET' });
+}
