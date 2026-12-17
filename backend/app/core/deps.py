@@ -10,9 +10,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import SiagaDASException
 from app.core.rbac import has_permission
-from app.core.security import decode_access_token
+from app.core.security import decode_access_token, hash_token
 from app.db.session import get_db
-from app.models import Role, User
+from app.models import DeviceToken, Role, User
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -157,3 +157,59 @@ def enforce_nagari_scope(current_user: AuthenticatedUser, target_nagari_id: str)
             message="Akses ditolak: pengguna hanya berwenang untuk wilayah nagari miliknya.",
             details={"nagari_id": current_user.nagari_id},
         )
+
+
+async def get_device_token(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: AsyncSession = Depends(get_db),
+) -> DeviceToken:
+    """Memvalidasi Bearer device token aktif pada t_device_token."""
+    if credentials is None or credentials.scheme.lower() != "bearer" or not credentials.credentials:
+        raise SiagaDASException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            code="INVALID_DEVICE_TOKEN",
+            message="Token perangkat tidak ditemukan.",
+        )
+
+    token_hash = hash_token(credentials.credentials)
+    stmt = select(DeviceToken).where(DeviceToken.token_hash == token_hash)
+    token_row = (await db.execute(stmt)).scalar_one_or_none()
+    if token_row is None or not token_row.is_active or token_row.revoked_at is not None:
+        raise SiagaDASException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            code="INVALID_DEVICE_TOKEN",
+            message="Token perangkat tidak valid atau sudah dicabut.",
+        )
+
+    return token_row
+
+
+async def get_optional_sensor_reader(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: AsyncSession = Depends(get_db),
+) -> AuthenticatedUser | DeviceToken | None:
+    """Auth opsional untuk GET /sensors: mengizinkan tanpa token, JWT aktor, atau device token."""
+    if credentials is None:
+        return None
+    if credentials.scheme.lower() != "bearer" or not credentials.credentials:
+        raise SiagaDASException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            code="UNAUTHORIZED",
+            message="Format header Authorization tidak valid.",
+        )
+
+    # Coba verifikasi sebagai device token terlebih dahulu, lalu JWT aktor
+    token_hash = hash_token(credentials.credentials)
+    device_row = (
+        await db.execute(select(DeviceToken).where(DeviceToken.token_hash == token_hash))
+    ).scalar_one_or_none()
+    if device_row is not None:
+        if not device_row.is_active or device_row.revoked_at is not None:
+            raise SiagaDASException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                code="INVALID_DEVICE_TOKEN",
+                message="Token perangkat tidak valid atau sudah dicabut.",
+            )
+        return device_row
+
+    return await get_current_user(credentials=credentials, db=db)
