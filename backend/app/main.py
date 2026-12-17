@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.v1 import api_v1_router
+from app.api.v1.sirens import sirens_ws_router
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.db.session import check_db_connection
@@ -58,6 +59,7 @@ def create_application() -> FastAPI:
 
     register_exception_handlers(application)
     application.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
+    application.include_router(sirens_ws_router, prefix="/ws/v1")
 
     @application.get("/health", tags=["Sistem"])
     async def health_check() -> JSONResponse:

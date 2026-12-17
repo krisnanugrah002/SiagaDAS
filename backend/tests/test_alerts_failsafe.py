@@ -7,7 +7,7 @@ from sqlalchemy import delete, select
 
 from app.db.session import AsyncSessionLocal
 from app.main import app
-from app.models import Alert, AlertStation, AuditLog, Station, Telemetry
+from app.models import Alert, AlertDelivery, AlertStation, AuditLog, Station, Telemetry
 from app.services.alert_workflow import (
     AlertHookEvent,
     register_alert_dispatch_hook,
@@ -113,6 +113,9 @@ async def test_failsafe_90s_worker_transitions_expired_pending_and_audits() -> N
         async with AsyncSessionLocal() as session:
             ids = [i for i in (expired_alert_id, fresh_alert_id) if i is not None]
             if ids:
+                await session.execute(
+                    delete(AlertDelivery).where(AlertDelivery.alert_id.in_(ids))
+                )
                 await session.execute(
                     delete(AuditLog).where(
                         AuditLog.entity_name == "t_alert",
@@ -265,6 +268,9 @@ async def test_confirm_reject_and_get_alerts_with_evidence_and_audit() -> None:
         unregister_alert_dispatch_hook(_hook)
         async with AsyncSessionLocal() as session:
             if created_alert_ids:
+                await session.execute(
+                    delete(AlertDelivery).where(AlertDelivery.alert_id.in_(created_alert_ids))
+                )
                 await session.execute(
                     delete(AuditLog).where(
                         AuditLog.entity_name == "t_alert",
@@ -422,6 +428,9 @@ async def test_manual_alert_and_cancel_false_alarm_48h() -> None:
         unregister_alert_dispatch_hook(_hook)
         async with AsyncSessionLocal() as session:
             if created_alert_ids:
+                await session.execute(
+                    delete(AlertDelivery).where(AlertDelivery.alert_id.in_(created_alert_ids))
+                )
                 await session.execute(
                     delete(AuditLog).where(
                         AuditLog.entity_name == "t_alert",

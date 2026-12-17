@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     CONFIRMATION_DEADLINE_SECONDS: int = 90
     FAILSAFE_CHECK_INTERVAL_SECONDS: int = 5
     FALSE_ALARM_CLARIFICATION_HOURS: int = 48
+    SIREN_HUB_TOKEN: str = "siagadas-dev-siren-hub"
+    PUBLIC_BASE_URL: str = "http://localhost:5173"
 
     CORS_ORIGINS: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",  # FE SiagaDAS
