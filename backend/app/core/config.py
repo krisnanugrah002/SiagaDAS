@@ -16,6 +16,10 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "postgresql+asyncpg://siagadas:siagadas_dev_pass@localhost:5432/siagadas"
 
+    JWT_SECRET_KEY: str = "dev-siagadas-jwt-secret-change-in-production"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_EXPIRE_MINUTES: int = 480
+
     CORS_ORIGINS: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",  # FE SiagaDAS
         "http://localhost:5174",  # Web Simulator Sensor
