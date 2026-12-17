@@ -156,3 +156,67 @@ class SyncBatchListResponse(BaseModel):
 
     total: int
     items: list[SyncBatchItemOut]
+
+
+MaintenanceActivityType = Literal["KALIBRASI", "PERAWATAN_DAYA", "PERBAIKAN", "PENGGANTIAN"]
+MaintenanceHealthTarget = Literal["ONLINE", "OFFLINE", "MAINTENANCE"]
+
+
+class StationMaintenanceCreateRequest(BaseModel):
+    """Payload pencatatan riwayat kalibrasi atau perawatan titik pantau."""
+
+    activity_type: MaintenanceActivityType
+    calibration_diff_pct: Decimal | None = Field(default=None, ge=Decimal("-100"), le=Decimal("100"))
+    notes: str = Field(..., min_length=1, max_length=2000)
+    performed_at: datetime
+    set_health_status: MaintenanceHealthTarget | None = None
+
+    @field_validator("performed_at")
+    @classmethod
+    def ensure_performed_at_tz(cls, value: datetime) -> datetime:
+        """Memastikan performed_at menyertakan informasi zona waktu ISO-8601."""
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("performed_at wajib menyertakan zona waktu (ISO-8601).")
+        return value
+
+
+class StationMaintenanceUpdateRequest(BaseModel):
+    """Payload pembaruan catatan perawatan titik pantau."""
+
+    activity_type: MaintenanceActivityType | None = None
+    calibration_diff_pct: Decimal | None = Field(default=None, ge=Decimal("-100"), le=Decimal("100"))
+    notes: str | None = Field(default=None, min_length=1, max_length=2000)
+    performed_at: datetime | None = None
+    set_health_status: MaintenanceHealthTarget | None = None
+
+    @field_validator("performed_at")
+    @classmethod
+    def ensure_performed_at_tz(cls, value: datetime | None) -> datetime | None:
+        """Memastikan performed_at (jika diisi) menyertakan informasi zona waktu ISO-8601."""
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ValueError("performed_at wajib menyertakan zona waktu (ISO-8601).")
+        return value
+
+
+class StationMaintenanceOut(BaseModel):
+    """Representasi catatan perawatan/kalibrasi titik pantau."""
+
+    maintenance_id: int
+    station_code: str
+    station_name: str
+    das_id: str
+    technician_id: int
+    technician_name: str
+    activity_type: str
+    calibration_diff_pct: float | None = None
+    notes: str
+    performed_at: datetime
+    created_at: datetime
+    station_health_status: str
+
+
+class StationMaintenanceListResponse(BaseModel):
+    """Respons daftar riwayat perawatan titik pantau."""
+
+    total: int
+    items: list[StationMaintenanceOut]

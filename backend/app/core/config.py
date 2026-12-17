@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 480
 
+    OFFLINE_TIMEOUT_MINUTES: int = 15
+    FLATLINE_CONSECUTIVE_COUNT: int = 5
+    HEALTH_CHECK_INTERVAL_SECONDS: int = 30
+
     CORS_ORIGINS: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",  # FE SiagaDAS
         "http://localhost:5174",  # Web Simulator Sensor

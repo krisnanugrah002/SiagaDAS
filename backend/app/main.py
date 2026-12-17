@@ -1,3 +1,7 @@
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager, suppress
+
 from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -6,6 +10,22 @@ from app.api.v1 import api_v1_router
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.db.session import check_db_connection
+from app.services.station_health import station_health_worker_loop
+
+
+@asynccontextmanager
+async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
+    """Mengelola lifecycle background worker kesehatan titik pantau."""
+    health_task: asyncio.Task[None] | None = None
+    if settings.HEALTH_CHECK_INTERVAL_SECONDS > 0:
+        health_task = asyncio.create_task(station_health_worker_loop())
+    try:
+        yield
+    finally:
+        if health_task is not None:
+            health_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await health_task
 
 
 def create_application() -> FastAPI:
@@ -20,6 +40,7 @@ def create_application() -> FastAPI:
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
+        lifespan=lifespan,
     )
 
     application.add_middleware(
