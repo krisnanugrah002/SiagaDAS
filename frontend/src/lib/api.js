@@ -420,3 +420,37 @@ export function updateReadinessReportRequest(reportId, payload) {
     body: JSON.stringify(payload),
   });
 }
+
+// ---------------------------------------------------------------------------
+// Administrasi Akun, RBAC & Data Master Wilayah (FE-10 / FE-11)
+// ---------------------------------------------------------------------------
+
+export function fetchRolesRequest() {
+  return apiFetch('/roles', { method: 'GET' });
+}
+
+export function updateRoleRequest(roleId, payload) {
+  return apiFetch(`/roles/${encodeURIComponent(roleId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchUsersRequest(params = {}) {
+  return apiFetch(`/users${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function updateUserRequest(userId, payload) {
+  return apiFetch(`/users/${encodeURIComponent(userId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchDasListRequest(params = {}) {
+  return apiFetch(`/das${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function fetchNagarisRequest(params = {}) {
+  return apiFetch(`/nagaris${buildQueryString(params)}`, { method: 'GET' });
+}
