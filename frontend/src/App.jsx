@@ -3,10 +3,11 @@ import { LayoutShell } from './components/LayoutShell';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
-import { LoginPage } from './pages/LoginPage';
 import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
+import { LoginPage } from './pages/LoginPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
+import { PeringatanPengirimanPage } from './pages/PeringatanPengirimanPage';
 import { PublicNagariPlaceholderPage } from './pages/PublicNagariPlaceholderPage';
 
 const MODULE_DESCRIPTIONS = {
@@ -58,6 +59,8 @@ export default function App() {
                   <PemantauanSensorPage />
                 ) : item.id === 'antrean-validasi' ? (
                   <AntreanValidasiPage />
+                ) : item.id === 'peringatan-pengiriman' ? (
+                  <PeringatanPengirimanPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}

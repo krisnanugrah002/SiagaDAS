@@ -8,6 +8,7 @@ import {
 } from '../config/navigation';
 import { useAuth } from '../context/AuthContext';
 import { fetchAlertsRequest } from '../lib/api';
+import { ManualAlertModal } from './ManualAlertModal';
 
 function formatWibTime(date) {
   return new Intl.DateTimeFormat('id-ID', {
@@ -23,6 +24,8 @@ export function LayoutShell() {
   const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(() => new Date());
+  const [showManualModal, setShowManualModal] = useState(false);
+  const [manualNotice, setManualNotice] = useState(null);
 
   const pendingAlertsQuery = useQuery({
     queryKey: ['pending-alerts-badge'],
@@ -196,8 +199,18 @@ export function LayoutShell() {
             </span>
           </div>
 
-          {/* Right: Status Pill, Refresh, Role Chip */}
+          {/* Right: Manual Trigger (A1), Status Pill, Refresh, Role Chip */}
           <div className="flex items-center gap-gutter-xs shrink-0">
+            {user?.role_code === 'A1' && (
+              <button
+                type="button"
+                onClick={() => setShowManualModal(true)}
+                className="h-8 px-gutter-sm bg-awas text-awas-foreground rounded-sm font-label text-label-sm inline-flex items-center gap-1 shrink-0 hover:opacity-90 transition-colors duration-state-change ease-state-change"
+              >
+                + Pemicu Manual
+              </button>
+            )}
+
             <div
               className="h-8 px-gutter-sm bg-canvas border border-border rounded-sm inline-flex items-center gap-1.5 shrink-0"
               title="Status koneksi sistem"
@@ -231,9 +244,35 @@ export function LayoutShell() {
 
         {/* 3. MAIN CONTENT AREA (#F4F6F7 canvas, 24px padding) */}
         <main className="p-page-margin flex-1">
+          {manualNotice && (
+            <div
+              role="status"
+              className="mb-gutter-base px-gutter-base py-gutter-sm bg-surface border border-secondary rounded-sm flex items-center justify-between gap-gutter-sm"
+            >
+              <span className="font-body text-body-md text-primary">{manualNotice}</span>
+              <button
+                type="button"
+                onClick={() => setManualNotice(null)}
+                className="font-label text-label-sm text-primary underline shrink-0"
+              >
+                Tutup
+              </button>
+            </div>
+          )}
           <Outlet />
         </main>
       </div>
+
+      {showManualModal && (
+        <ManualAlertModal
+          onClose={() => setShowManualModal(false)}
+          onTriggered={(created) =>
+            setManualNotice(
+              `Peringatan manual #${created.alert_id} (${created.alert_level}) untuk ${created.das_id} berhasil dipicu dan disebarkan.`
+            )
+          }
+        />
+      )}
     </div>
   );
 }

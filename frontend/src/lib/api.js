@@ -145,3 +145,55 @@ export function rejectUpstreamReportRequest(reportId, reason = null) {
     body: JSON.stringify(reason ? { reason } : {}),
   });
 }
+
+export function triggerManualAlertRequest(payload) {
+  return apiFetch('/alerts/manual', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchAlertDeliveriesRequest(alertId, params = {}) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/deliveries${buildQueryString(params)}`, {
+    method: 'GET',
+  });
+}
+
+export function retryFailedDeliveriesRequest(alertId, deliveryIds = null) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/deliveries/retry-failed`, {
+    method: 'POST',
+    body: JSON.stringify(deliveryIds ? { delivery_ids: deliveryIds } : {}),
+  });
+}
+
+export function sendFalseAlarmClarificationRequest(alertId) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/send-clarification`, {
+    method: 'POST',
+  });
+}
+
+export function fetchVolunteerAssistanceRequest(alertId) {
+  return apiFetch(`/alerts/${encodeURIComponent(alertId)}/volunteer-assistance`, {
+    method: 'GET',
+  });
+}
+
+export function fetchMessageTemplatesRequest(params = {}) {
+  return apiFetch(`/templates${buildQueryString(params)}`, {
+    method: 'GET',
+  });
+}
+
+export function createMessageTemplateRequest(payload) {
+  return apiFetch('/templates', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateMessageTemplateRequest(templateId, payload) {
+  return apiFetch(`/templates/${encodeURIComponent(templateId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
