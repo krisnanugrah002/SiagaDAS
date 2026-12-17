@@ -1,9 +1,12 @@
 from datetime import datetime, timedelta, timezone
+from typing import Any
 from xml.sax.saxutils import escape
 
 from app.models import Alert
 
 WIB = timezone(timedelta(hours=7))
+CAP_SENDER = "pusdalops@siagadas.bpbd.sumbar.go.id"
+CAP_XMLNS = "urn:oasis:names:tc:emergency:cap:1.2"
 
 _URGENCY_MAP: dict[str, str] = {
     "AWAS": "Immediate",
@@ -26,14 +29,14 @@ def _format_cap_datetime(dt: datetime | None) -> str:
     return target.astimezone(WIB).isoformat(timespec="seconds")
 
 
-def build_cap_xml_payload(
+def _extract_cap_fields(
     *,
     alert: Alert,
     das_name: str,
     nagari_name: str | None = None,
     description_override: str | None = None,
-) -> str:
-    """Menghasilkan payload XML standar OASIS CAP v1.2 untuk peringatan SiagaDAS."""
+) -> dict[str, Any]:
+    """Mengekstrak field standar OASIS CAP v1.2 untuk XML maupun JSON."""
     is_cancel = alert.confirmation_status == "CANCELLED_FALSE_ALARM"
     msg_type = "Cancel" if is_cancel else "Alert"
     sent_ts = _format_cap_datetime(
@@ -75,40 +78,147 @@ def build_cap_xml_payload(
         )
     description_text = description_override or (str(summary_msg) if summary_msg else default_desc)
 
-    reference_tag = ""
+    references_str: str | None = None
     if is_cancel:
         ref_ts = _format_cap_datetime(alert.confirmed_at or alert.triggered_at)
-        reference_tag = (
-            f"\n  <references>{escape('pusdalops@siagadas.bpbd.sumbar.go.id')},"
-            f"{escape(alert.cap_identifier)},{escape(ref_ts)}</references>"
-        )
+        references_str = f"{CAP_SENDER},{alert.cap_identifier},{ref_ts}"
 
     identifier_str = (
         f"{alert.cap_identifier}:cancel" if is_cancel else alert.cap_identifier
     )
 
+    return {
+        "identifier": identifier_str,
+        "sender": CAP_SENDER,
+        "sent": sent_ts,
+        "status": "Actual",
+        "msgType": msg_type,
+        "scope": "Public",
+        "references": references_str,
+        "urgency": urgency,
+        "severity": severity,
+        "certainty": certainty,
+        "headline": headline,
+        "description": description_text,
+        "areaDesc": area_desc,
+    }
+
+
+def build_cap_xml_payload(
+    *,
+    alert: Alert,
+    das_name: str,
+    nagari_name: str | None = None,
+    description_override: str | None = None,
+) -> str:
+    """Menghasilkan payload XML standar OASIS CAP v1.2 untuk peringatan SiagaDAS."""
+    f = _extract_cap_fields(
+        alert=alert,
+        das_name=das_name,
+        nagari_name=nagari_name,
+        description_override=description_override,
+    )
+    reference_tag = (
+        f"\n  <references>{escape(f['references'])}</references>"
+        if f["references"]
+        else ""
+    )
+
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">\n'
-        f"  <identifier>{escape(identifier_str)}</identifier>\n"
-        "  <sender>pusdalops@siagadas.bpbd.sumbar.go.id</sender>\n"
-        f"  <sent>{escape(sent_ts)}</sent>\n"
-        "  <status>Actual</status>\n"
-        f"  <msgType>{msg_type}</msgType>\n"
-        f"  <scope>Public</scope>{reference_tag}\n"
+        f'<alert xmlns="{CAP_XMLNS}">\n'
+        f"  <identifier>{escape(f['identifier'])}</identifier>\n"
+        f"  <sender>{escape(f['sender'])}</sender>\n"
+        f"  <sent>{escape(f['sent'])}</sent>\n"
+        f"  <status>{f['status']}</status>\n"
+        f"  <msgType>{f['msgType']}</msgType>\n"
+        f"  <scope>{f['scope']}</scope>{reference_tag}\n"
         "  <info>\n"
         "    <language>id-ID</language>\n"
         "    <category>Met</category>\n"
         "    <category>Geo</category>\n"
         "    <event>Banjir Bandang</event>\n"
-        f"    <urgency>{urgency}</urgency>\n"
-        f"    <severity>{severity}</severity>\n"
-        f"    <certainty>{certainty}</certainty>\n"
-        f"    <headline>{escape(headline)}</headline>\n"
-        f"    <description>{escape(description_text)}</description>\n"
+        f"    <urgency>{f['urgency']}</urgency>\n"
+        f"    <severity>{f['severity']}</severity>\n"
+        f"    <certainty>{f['certainty']}</certainty>\n"
+        f"    <headline>{escape(f['headline'])}</headline>\n"
+        f"    <description>{escape(f['description'])}</description>\n"
         "    <area>\n"
-        f"      <areaDesc>{escape(area_desc)}</areaDesc>\n"
+        f"      <areaDesc>{escape(f['areaDesc'])}</areaDesc>\n"
         "    </area>\n"
         "  </info>\n"
         "</alert>"
+    )
+
+
+def build_cap_json_payload(
+    *,
+    alert: Alert,
+    das_name: str,
+    nagari_name: str | None = None,
+    description_override: str | None = None,
+) -> dict[str, Any]:
+    """Menghasilkan representasi JSON standar OASIS CAP v1.2 untuk pertukaran data mitra."""
+    f = _extract_cap_fields(
+        alert=alert,
+        das_name=das_name,
+        nagari_name=nagari_name,
+        description_override=description_override,
+    )
+    payload: dict[str, Any] = {
+        "xmlns": CAP_XMLNS,
+        "identifier": f["identifier"],
+        "sender": f["sender"],
+        "sent": f["sent"],
+        "status": f["status"],
+        "msgType": f["msgType"],
+        "scope": f["scope"],
+    }
+    if f["references"]:
+        payload["references"] = f["references"]
+
+    payload["info"] = [
+        {
+            "language": "id-ID",
+            "category": ["Met", "Geo"],
+            "event": "Banjir Bandang",
+            "urgency": f["urgency"],
+            "severity": f["severity"],
+            "certainty": f["certainty"],
+            "headline": f["headline"],
+            "description": f["description"],
+            "parameter": [
+                {"valueName": "alert_id", "value": str(alert.alert_id)},
+                {"valueName": "das_id", "value": alert.das_id},
+                {"valueName": "nagari_id", "value": alert.nagari_id or ""},
+                {"valueName": "alert_level", "value": alert.alert_level},
+                {"valueName": "confirmation_status", "value": alert.confirmation_status},
+            ],
+            "area": [{"areaDesc": f["areaDesc"]}],
+        }
+    ]
+    return payload
+
+
+def build_cap_xml_feed(alert_xml_list: list[str]) -> str:
+    """Membungkus nol atau beberapa dokumen <alert> menjadi satu XML feed CAP v1.2 yang valid."""
+    if not alert_xml_list:
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<alerts xmlns="{CAP_XMLNS}" />'
+        )
+    stripped_blocks: list[str] = []
+    for raw_xml in alert_xml_list:
+        body = raw_xml.strip()
+        if body.startswith("<?xml"):
+            newline_idx = body.find("\n")
+            body = body[newline_idx + 1 :].strip() if newline_idx != -1 else body
+        stripped_blocks.append(body)
+
+    joined = "\n".join(stripped_blocks)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<alerts xmlns="{CAP_XMLNS}">\n'
+        f"{joined}\n"
+        "</alerts>"
     )

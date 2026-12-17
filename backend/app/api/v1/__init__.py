@@ -14,11 +14,13 @@ from app.api.v1.admin_thresholds_contacts import (
 from app.api.v1.admin_users import roles_router, users_router
 from app.api.v1.alerts import router as alerts_router
 from app.api.v1.assembly_points import router as assembly_points_router
+from app.api.v1.audit_logs import router as audit_logs_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.critical_assets import router as critical_assets_router
 from app.api.v1.deliveries import router as deliveries_router
 from app.api.v1.drills import router as drills_router
 from app.api.v1.evacuation_routes import router as evacuation_routes_router
+from app.api.v1.interop import router as interop_router
 from app.api.v1.public import router as public_router
 from app.api.v1.readiness_reports import router as readiness_reports_router
 from app.api.v1.residents import router as residents_router
@@ -32,6 +34,7 @@ from app.api.v1.volunteer_assignments import router as volunteer_assignments_rou
 api_v1_router = APIRouter()
 api_v1_router.include_router(alerts_router)
 api_v1_router.include_router(assembly_points_router)
+api_v1_router.include_router(audit_logs_router)
 api_v1_router.include_router(auth_router)
 api_v1_router.include_router(critical_assets_router)
 api_v1_router.include_router(das_router)
@@ -41,6 +44,7 @@ api_v1_router.include_router(device_tokens_router)
 api_v1_router.include_router(drills_router)
 api_v1_router.include_router(emergency_contacts_router)
 api_v1_router.include_router(evacuation_routes_router)
+api_v1_router.include_router(interop_router)
 api_v1_router.include_router(nagaris_router)
 api_v1_router.include_router(public_router)
 api_v1_router.include_router(readiness_reports_router)
