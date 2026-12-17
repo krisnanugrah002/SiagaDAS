@@ -1,0 +1,64 @@
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+const TOKEN_STORAGE_KEY = 'siagadas_access_token';
+
+export function getStoredToken() {
+  return localStorage.getItem(TOKEN_STORAGE_KEY);
+}
+
+export function setStoredToken(token) {
+  localStorage.setItem(TOKEN_STORAGE_KEY, token);
+}
+
+export function clearStoredToken() {
+  localStorage.removeItem(TOKEN_STORAGE_KEY);
+}
+
+export async function apiFetch(path, options = {}) {
+  const token = getStoredToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    ...(options.headers || {}),
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    headers,
+  });
+
+  let payload = null;
+  const contentType = response.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    payload = await response.json();
+  }
+
+  if (!response.ok) {
+    const message =
+      payload?.error?.message ||
+      payload?.detail ||
+      `Permintaan gagal dengan status ${response.status}.`;
+    const err = new Error(message);
+    err.status = response.status;
+    err.code = payload?.error?.code || 'REQUEST_FAILED';
+    throw err;
+  }
+
+  return payload;
+}
+
+export function loginRequest({ username, password }) {
+  return apiFetch('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ username, password }),
+  });
+}
+
+export function fetchMeRequest() {
+  return apiFetch('/auth/me', {
+    method: 'GET',
+  });
+}
