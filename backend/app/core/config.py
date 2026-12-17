@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     OFFLINE_TIMEOUT_MINUTES: int = 15
     FLATLINE_CONSECUTIVE_COUNT: int = 5
     HEALTH_CHECK_INTERVAL_SECONDS: int = 30
+    CROSS_VALIDATION_WINDOW_MINUTES: int = 15
+    CONFIRMATION_DEADLINE_SECONDS: int = 90
 
     CORS_ORIGINS: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",  # FE SiagaDAS

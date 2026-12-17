@@ -24,6 +24,7 @@ from app.services.threshold_eval import (
     get_active_threshold,
     get_verified_station_for_token,
 )
+from app.services.validation_engine import process_telemetry_cross_validation
 
 router = APIRouter(prefix="/telemetry", tags=["Telemetri"])
 
@@ -63,7 +64,7 @@ async def ingest_telemetry(
         station.battery_pct = payload.battery_pct
 
     try:
-        await db.commit()
+        await db.flush()
     except IntegrityError as exc:
         await db.rollback()
         raise SiagaDASException(
@@ -75,6 +76,16 @@ async def ingest_telemetry(
             ),
         ) from exc
 
+    outcome = await process_telemetry_cross_validation(
+        db=db,
+        station=station,
+        telemetry_record=record,
+        threshold=threshold,
+        evaluated_level=evaluated_level,
+        triggered_at=ingested_at,
+    )
+
+    await db.commit()
     await db.refresh(record)
 
     return TelemetryCreateResponse(
@@ -82,9 +93,9 @@ async def ingest_telemetry(
         telemetry_id=record.telemetry_id,
         station_code=record.station_code,
         recorded_at=record.recorded_at,
-        is_anomaly_flag=record.is_anomaly_flag,
+        is_anomaly_flag=outcome.is_anomaly_flag,
         evaluated_level=evaluated_level,
-        alert_id=None,
+        alert_id=outcome.alert_id,
         ingested_at=record.ingested_at,
     )
 

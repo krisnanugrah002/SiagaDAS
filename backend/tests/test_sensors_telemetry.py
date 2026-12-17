@@ -211,7 +211,7 @@ async def test_ingest_telemetry_validation_mismatch_and_success() -> None:
             assert ok_body["station_code"] == "DAS1-T01"
             assert ok_body["evaluated_level"] == "SIAGA"
             assert ok_body["alert_id"] is None
-            assert ok_body["is_anomaly_flag"] is False
+            assert ok_body["is_anomaly_flag"] is True
             assert datetime.fromisoformat(ok_body["recorded_at"]) == recorded_ts
 
             # 5. Duplikat (station_code, recorded_at) -> 409 DUPLICATE_RECORD
