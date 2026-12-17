@@ -454,3 +454,11 @@ export function fetchDasListRequest(params = {}) {
 export function fetchNagarisRequest(params = {}) {
   return apiFetch(`/nagaris${buildQueryString(params)}`, { method: 'GET' });
 }
+
+export function fetchDashboardSummaryRequest(params = {}) {
+  return apiFetch(`/dashboard/summary${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function fetchDasSirensRequest(dasId) {
+  return apiFetch(`/das/${encodeURIComponent(dasId)}/sirens`, { method: 'GET' });
+}

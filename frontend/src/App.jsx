@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
 import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
+import { DashboardRisikoPage } from './pages/DashboardRisikoPage';
 import { InventarisRentanPage } from './pages/InventarisRentanPage';
 import { LatihanLaporanPage } from './pages/LatihanLaporanPage';
 import { LoginPage } from './pages/LoginPage';
@@ -59,7 +60,9 @@ export default function App() {
             path={item.path}
             element={
               <ProtectedRoute allowedRoles={item.allowedRoles}>
-                {item.id === 'pemantauan-sensor' ? (
+                {item.id === 'dashboard-risiko' ? (
+                  <DashboardRisikoPage />
+                ) : item.id === 'pemantauan-sensor' ? (
                   <PemantauanSensorPage />
                 ) : item.id === 'antrean-validasi' ? (
                   <AntreanValidasiPage />
