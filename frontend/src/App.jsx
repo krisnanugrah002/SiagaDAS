@@ -5,6 +5,7 @@ import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
 import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
 import { InventarisRentanPage } from './pages/InventarisRentanPage';
+import { LatihanLaporanPage } from './pages/LatihanLaporanPage';
 import { LoginPage } from './pages/LoginPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
@@ -67,6 +68,8 @@ export default function App() {
                   <InventarisRentanPage />
                 ) : item.id === 'peta-evakuasi' ? (
                   <PetaJalurEvakuasiPage />
+                ) : item.id === 'latihan-nagari' ? (
+                  <LatihanLaporanPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}

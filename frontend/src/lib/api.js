@@ -369,3 +369,54 @@ export async function fetchPublicNagariRequest(nagariSlug) {
   }
   return payload;
 }
+
+export function fetchDrillsRequest(params = {}) {
+  return apiFetch(`/drills${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function fetchDrillRecapRequest(params = {}) {
+  return apiFetch(`/drills/recap${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createDrillRequest(payload) {
+  return apiFetch('/drills', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateDrillRequest(drillId, payload) {
+  return apiFetch(`/drills/${encodeURIComponent(drillId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchDrillAttendancesRequest(drillId) {
+  return apiFetch(`/drills/${encodeURIComponent(drillId)}/attendances`, { method: 'GET' });
+}
+
+export function recordDrillAttendanceRequest(drillId, payload) {
+  return apiFetch(`/drills/${encodeURIComponent(drillId)}/attendances`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchReadinessReportsRequest(params = {}) {
+  return apiFetch(`/readiness-reports${buildQueryString(params)}`, { method: 'GET' });
+}
+
+export function createReadinessReportRequest(payload) {
+  return apiFetch('/readiness-reports', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateReadinessReportRequest(reportId, payload) {
+  return apiFetch(`/readiness-reports/${encodeURIComponent(reportId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
