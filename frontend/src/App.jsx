@@ -5,6 +5,7 @@ import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
+import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
 import { PublicNagariPlaceholderPage } from './pages/PublicNagariPlaceholderPage';
 
 const MODULE_DESCRIPTIONS = {
@@ -52,11 +53,15 @@ export default function App() {
             path={item.path}
             element={
               <ProtectedRoute allowedRoles={item.allowedRoles}>
-                <ModulePlaceholderPage
-                  title={item.label}
-                  issueId={item.issueId}
-                  description={MODULE_DESCRIPTIONS[item.id]}
-                />
+                {item.id === 'pemantauan-sensor' ? (
+                  <PemantauanSensorPage />
+                ) : (
+                  <ModulePlaceholderPage
+                    title={item.label}
+                    issueId={item.issueId}
+                    description={MODULE_DESCRIPTIONS[item.id]}
+                  />
+                )}
               </ProtectedRoute>
             }
           />

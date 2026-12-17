@@ -62,3 +62,15 @@ export function fetchMeRequest() {
     method: 'GET',
   });
 }
+
+export function fetchSensorsRequest() {
+  return apiFetch('/sensors', {
+    method: 'GET',
+  });
+}
+
+export function fetchStationMaintenanceRequest(stationCode) {
+  return apiFetch(`/sensors/${encodeURIComponent(stationCode)}/maintenance`, {
+    method: 'GET',
+  });
+}
