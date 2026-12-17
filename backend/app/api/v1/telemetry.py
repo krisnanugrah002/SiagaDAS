@@ -18,6 +18,7 @@ from app.schemas.telemetry import (
     TelemetryCreateRequest,
     TelemetryCreateResponse,
 )
+from app.services.alert_workflow import AlertHookEvent, emit_alert_dispatch_event
 from app.services.threshold_eval import (
     determine_exceeded_metric,
     evaluate_telemetry_level,
@@ -87,6 +88,29 @@ async def ingest_telemetry(
 
     await db.commit()
     await db.refresh(record)
+
+    if outcome.alert_id is not None and evaluated_level == "WASPADA":
+        waspada_alert = (
+            await db.execute(select(Alert).where(Alert.alert_id == outcome.alert_id))
+        ).scalar_one_or_none()
+        if (
+            waspada_alert is not None
+            and waspada_alert.alert_level == "WASPADA"
+            and waspada_alert.confirmation_status == "AUTO_SENT"
+        ):
+            await emit_alert_dispatch_event(
+                AlertHookEvent(
+                    event_type="ALERT_DISPATCHED",
+                    alert_id=waspada_alert.alert_id,
+                    das_id=waspada_alert.das_id,
+                    nagari_id=waspada_alert.nagari_id,
+                    alert_level=waspada_alert.alert_level,
+                    source_type=waspada_alert.source_type,
+                    confirmation_status=waspada_alert.confirmation_status,
+                    triggered_at=waspada_alert.triggered_at,
+                    resolved_at=waspada_alert.resolved_at,
+                )
+            )
 
     return TelemetryCreateResponse(
         status="ACCEPTED",

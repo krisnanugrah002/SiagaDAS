@@ -658,6 +658,6 @@ async def cancel_false_alarm(
     )
 
     await db.commit()
-    await db.refresh(alert)
     await emit_alert_dispatch_event(_to_hook_event("ALERT_CANCELLED", alert))
+    await db.refresh(alert)
     return await build_alert_out(db, alert, include_assembly_points=True)

@@ -6,7 +6,7 @@ from sqlalchemy import delete, select
 
 from app.db.session import AsyncSessionLocal
 from app.main import app
-from app.models import Alert, AlertStation, Station, Telemetry, UpstreamReport, User
+from app.models import Alert, AlertDelivery, AlertStation, Station, Telemetry, UpstreamReport, User
 
 TOKEN_DAS1_T01 = "siagadas-dev-device-das1-t01"
 TOKEN_DAS1_T02 = "siagadas-dev-device-das1-t02"
@@ -54,6 +54,9 @@ async def test_waspada_creates_auto_waspada_auto_sent_without_deadline() -> None
     finally:
         async with AsyncSessionLocal() as session:
             if created_alert_ids:
+                await session.execute(
+                    delete(AlertDelivery).where(AlertDelivery.alert_id.in_(created_alert_ids))
+                )
                 await session.execute(
                     delete(AlertStation).where(AlertStation.alert_id.in_(created_alert_ids))
                 )
@@ -163,6 +166,9 @@ async def test_single_sensor_spike_held_and_multi_sensor_creates_pending_90s() -
         async with AsyncSessionLocal() as session:
             if created_alert_ids:
                 await session.execute(
+                    delete(AlertDelivery).where(AlertDelivery.alert_id.in_(created_alert_ids))
+                )
+                await session.execute(
                     delete(AlertStation).where(AlertStation.alert_id.in_(created_alert_ids))
                 )
                 await session.execute(delete(Alert).where(Alert.alert_id.in_(created_alert_ids)))
@@ -246,6 +252,9 @@ async def test_single_sensor_supported_by_verified_upstream_report_triggers_pend
     finally:
         async with AsyncSessionLocal() as session:
             if created_alert_ids:
+                await session.execute(
+                    delete(AlertDelivery).where(AlertDelivery.alert_id.in_(created_alert_ids))
+                )
                 await session.execute(
                     delete(AlertStation).where(AlertStation.alert_id.in_(created_alert_ids))
                 )

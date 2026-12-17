@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     FALSE_ALARM_CLARIFICATION_HOURS: int = 48
     SIREN_HUB_TOKEN: str = "siagadas-dev-siren-hub"
     PUBLIC_BASE_URL: str = "http://localhost:5173"
+    NOTIFICATION_WA_MODE: str = "mock"
+    WHATSAPP_CLOUD_API_URL: str = "https://graph.facebook.com/v21.0"
+    WHATSAPP_PHONE_NUMBER_ID: str | None = None
+    WHATSAPP_ACCESS_TOKEN: str | None = None
 
     CORS_ORIGINS: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",  # FE SiagaDAS
