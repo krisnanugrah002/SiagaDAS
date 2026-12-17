@@ -6,6 +6,7 @@ import { useAuth } from './context/AuthContext';
 import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
 import { InventarisRentanPage } from './pages/InventarisRentanPage';
 import { LoginPage } from './pages/LoginPage';
+import { ManajemenAkunPage } from './pages/ManajemenAkunPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { PemantauanSensorPage } from './pages/PemantauanSensorPage';
 import { PeringatanPengirimanPage } from './pages/PeringatanPengirimanPage';
@@ -64,6 +65,8 @@ export default function App() {
                   <PeringatanPengirimanPage />
                 ) : item.id === 'inventaris-rentan' ? (
                   <InventarisRentanPage />
+                ) : item.id === 'manajemen-akun' ? (
+                  <ManajemenAkunPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}
