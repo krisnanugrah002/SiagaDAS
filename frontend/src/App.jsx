@@ -4,7 +4,9 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { ALL_NAV_ITEMS, getDefaultRouteForRole } from './config/navigation';
 import { useAuth } from './context/AuthContext';
 import { AntreanValidasiPage } from './pages/AntreanValidasiPage';
+import { AuditLogCapPage } from './pages/AuditLogCapPage';
 import { DashboardRisikoPage } from './pages/DashboardRisikoPage';
+import { DataMasterPage } from './pages/DataMasterPage';
 import { InventarisRentanPage } from './pages/InventarisRentanPage';
 import { LatihanLaporanPage } from './pages/LatihanLaporanPage';
 import { LoginPage } from './pages/LoginPage';
@@ -76,6 +78,10 @@ export default function App() {
                   <LatihanLaporanPage />
                 ) : item.id === 'manajemen-akun' ? (
                   <ManajemenAkunPage />
+                ) : item.id === 'data-master' ? (
+                  <DataMasterPage />
+                ) : item.id === 'audit-log' ? (
+                  <AuditLogCapPage />
                 ) : (
                   <ModulePlaceholderPage
                     title={item.label}
